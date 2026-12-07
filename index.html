@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phụ kiện theo xe</title>
+<meta name="description" content="Thiên Ân Auto: chọn hãng và đời xe để xem phụ kiện lắp vừa.">
+<meta property="og:title" content="Thiên Ân Auto · Phụ kiện theo đúng xe của bạn">
+<meta property="og:description" content="Chọn hãng, dòng, đời xe để xem thảm, màn hình, đèn, camera lắp vừa xe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop tool, confident and quick on a phone
+   IDEA the showroom catalogue: pick your car, the shelf shows only what fits
+   PICTURE the car picker itself, then a shelf of product cards with drawn icons
+   COLOUR black #0d0d0d, gold #f5b800, white cards, ink #161616
+   TYPE Barlow Condensed 700 + Be Vietnam Pro
+   LAYOUT top band with picker across the width; shelf grid below; phone stacks */
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#191919;--line:#2c2c2c;--gold:#f5b800;--ink:#f4f4f4;--mute:#a9a9a9;--card:#ffffff;--cink:#161616}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Be Vietnam Pro",sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:3px solid var(--gold);background:#000}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px}
+.logo b{font:700 26px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.logo span{display:block;font-size:13px;color:var(--mute)}
+.zalo{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#000;font-weight:700;text-decoration:none;padding:10px 16px;border-radius:10px;min-height:44px}
+.zalo small{font-weight:500}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.shop{display:inline-grid;place-items:center;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:10px;min-height:44px;border:1px solid #333}
+.p .img img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.off{color:#d0021b;font-size:13px;font-weight:700}
+.pick{padding-block:clamp(24px,4vw,44px)}
+.pick h1{font-size:clamp(34px,5vw,50px)}
+.pick p.lead{color:var(--mute);margin:6px 0 20px}
+.search{position:relative;max-width:520px;margin-bottom:22px}
+.search input{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.search input:focus{outline:2px solid var(--gold);border-color:transparent}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);background:#222;border:1px solid var(--line);border-radius:10px;z-index:5;overflow:hidden}
+.sug button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:15px "Be Vietnam Pro",sans-serif;padding:11px 14px;cursor:pointer}
+.sug button:hover,.sug button:focus{background:#333;outline:none}
+.step{margin-bottom:18px}
+.step h2{font-size:20px;color:var(--gold);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--ink);font:500 15px "Be Vietnam Pro",sans-serif;padding:10px 16px;border-radius:10px;cursor:pointer;min-height:44px}
+.chip:hover{border-color:var(--gold)}
+.chip:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chip[aria-pressed=true]{background:var(--gold);color:#000;border-color:var(--gold);font-weight:700}
+.brands .chip{min-width:110px;font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.02em}
+.hint{color:var(--mute);font-size:14px}
+.shelf{background:#f2f2f2;color:var(--cink);padding-block:clamp(24px,4vw,44px);min-height:420px}
+.carbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#000;color:#fff;border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.carbar .car{display:flex;align-items:center;gap:14px}
+.carbar svg{width:92px;height:40px;flex:none}
+.carbar h2{font-size:clamp(26px,4vw,34px)}
+.carbar .n{color:var(--gold);font-size:14px}
+.copy{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:10px;padding:10px 14px;font:700 15px "Be Vietnam Pro",sans-serif;cursor:pointer;min-height:44px}
+.copy:hover{background:var(--gold);color:#000}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.cats .chip{background:#fff;color:var(--cink);border-color:#d6d6d6;flex:none}
+.cats .chip[aria-pressed=true]{background:#000;color:var(--gold);border-color:#000}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.p{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #e2e2e2}
+.p .img{background:radial-gradient(circle at 50% 40%,#2a2a2a,#0d0d0d);aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.p .img svg{width:58%;height:auto}
+.tag{position:absolute;top:10px;left:10px;background:var(--gold);color:#000;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px}
+.tag.fit{left:auto;right:10px;background:#fff}
+.p .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p h3{font:600 16px/1.35 "Be Vietnam Pro",sans-serif}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font:700 24px "Barlow Condensed",sans-serif;color:#d0021b;white-space:nowrap}
+.price s{color:#888;font-size:14px;white-space:nowrap}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:6px}
+.buy a{text-align:center;text-decoration:none;font-weight:700;font-size:14px;padding:10px 6px;border-radius:9px;min-height:44px;display:grid;place-items:center}
+.sp{background:#ee4d2d;color:#fff}
+.tt{background:#111;color:#fff}
+.empty{text-align:center;padding:48px 16px;color:#555}
+.empty svg{width:160px;margin-bottom:10px}
+footer{background:#000;color:var(--mute);font-size:14px;padding-block:24px;border-top:3px solid var(--gold)}
+footer b{color:var(--gold)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--gold);color:#000;font-weight:700;padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:600px){.links{width:100%}.links a{flex:1;white-space:nowrap}.zalo small{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p h3{font-size:14px}.price b{font-size:20px}.buy{grid-template-columns:1fr}.brands .chip{min-width:0;flex:1 1 30%}.carbar svg{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="logo"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#f5b800"/><path d="M8 25l4-8c1-2 2-3 4-3h8c2 0 3 1 4 3l4 8v5h-4v-2H12v2H8z" fill="#000"/><circle cx="14" cy="25" r="2" fill="#f5b800"/><circle cx="26" cy="25" r="2" fill="#f5b800"/></svg>
+    <div><b>THIÊN ÂN AUTO</b><span>Phụ kiện xe hơi</span></div></div>
+  <nav class="links"><a class="shop sp" href="https://shopee.vn/thienanauto">Shopee</a><a class="shop tt" href="https://vt.tiktok.com/ZSs3tb5Ed/">TikTok</a><a class="zalo" href="https://zalo.me/0373611879">Chat Zalo <small>0373 611 879</small></a></nav>
+</div></header>
+
+<section class="pick"><div class="wrap">
+  <h1>Chọn xe của bạn</h1>
+  <p class="lead">Chọn hãng, dòng và đời xe để xem phụ kiện lắp vừa.</p>
+  <div class="search"><input id="q" type="search" placeholder="Gõ nhanh, ví dụ: vios 2020" autocomplete="off" aria-label="Tìm xe"><div class="sug" id="sug" hidden></div></div>
+  <div class="step"><h2>1. Hãng xe</h2><div class="chips brands" id="brands"></div></div>
+  <div class="step"><h2>2. Dòng xe</h2><div class="chips" id="models"><span class="hint">Chọn hãng trước</span></div></div>
+  <div class="step"><h2>3. Đời xe</h2><div class="chips" id="gens"><span class="hint">Chọn dòng xe trước</span></div></div>
+</div></section>
+
+<section class="shelf" id="shelf"><div class="wrap" id="out"></div></section>
+
+<footer><div class="wrap"><b>THIÊN ÂN AUTO</b> · Zalo 0373 611 879 · Giao hàng toàn quốc qua Shopee và TikTok Shop.<br><span id="src"></span></div></footer>
+<div class="toast" id="toast">Đã sao chép link</div>
+
+<script>
+{
+/* ====== CẤU HÌNH ======
+   SHEET_CSV: dán link CSV của tab "Sản phẩm theo xe" (Tệp > Chia sẻ > Công bố lên web > chọn tab > CSV).
+   Để trống thì trang dùng dữ liệu mẫu bên dưới. */
+const SHEET_CSV='';
+const SHOPEE_SHOP='https://shopee.vn/thienanauto';
+const TIKTOK_SHOP='https://vt.tiktok.com/ZSs3tb5Ed/';
+
+const DEMO=`Hãng,Dòng xe,Đời từ,Đời đến,Loại,Tên sản phẩm,Giá bán,Giá gốc,Nhãn,Link ảnh,Link Shopee,Link TikTok,Hiện
+Toyota,Vios,2019,2023,Thảm lót sàn,Thảm lót sàn 6D da cao cấp Vios,890000,1250000,Bán chạy,,,,TRUE
+Toyota,Vios,2019,2023,Màn hình,Màn hình Android 10 inch kèm mặt dưỡng Vios,3490000,4200000,,,,,TRUE
+Toyota,Vios,2014,2018,Thảm lót sàn,Thảm lót sàn 6D da cao cấp Vios đời cũ,850000,1150000,,,,,TRUE
+Hyundai,Accent,2018,2023,Ốp trang trí,Ốp tay nắm cửa mạ crom Accent,290000,390000,,,,,TRUE
+Hyundai,Accent,2024,2026,Rèm che nắng,Rèm che nắng nam châm Accent,650000,850000,Hàng mới,,,,TRUE
+Kia,Seltos,2020,2026,Đèn LED,Bộ bi gầm LED tăng sáng Seltos,1650000,1990000,,,,,TRUE
+Mazda,CX-5,2018,2026,Thảm lót sàn,Thảm lót sàn 6D da cao cấp CX-5,950000,1300000,,,,,TRUE
+Ford,Ranger,2022,2026,Ốp trang trí,Ốp bậc cửa inox có đèn Ranger,420000,550000,,,,,TRUE
+,,,,Camera,Camera hành trình 4K có WiFi,1290000,1590000,Bán chạy,,,,TRUE
+,,,,Tiện ích,Bơm lốp điện mini 12V,490000,650000,,,,,TRUE
+,,,,Tiện ích,Nước hoa ô tô tinh dầu tự nhiên,150000,220000,,,,,TRUE`;
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vnd=n=>n.toLocaleString('vi-VN')+'đ';
+const slug=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const num=s=>+String(s||'').replace(/[^\d]/g,'')||0;
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+
+function parseCSV(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==','){row.push(f);f=''}
+    else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows;
+}
+const CATKEY={'thảm lót sàn':'tham','màn hình':'man','đèn led':'den','ốp trang trí':'op','rèm che nắng':'rem','camera':'cam'};
+let P=[],CARS={};
+function load(text){
+  const rows=parseCSV(text.replace(/^﻿/,''));
+  const h=rows.findIndex(r=>(r[0]||'').trim().toLowerCase()==='hãng');
+  if(h<0)throw new Error('Không thấy dòng tiêu đề');
+  const H=rows[h].map(x=>x.trim().toLowerCase());
+  const col=n=>H.indexOf(n);
+  const ix={b:col('hãng'),m:col('dòng xe'),f:col('đời từ'),t:col('đời đến'),c:col('loại'),n:col('tên sản phẩm'),p:col('giá bán'),o:col('giá gốc'),tag:col('nhãn'),img:col('link ảnh'),sp:col('link shopee'),tt:col('link tiktok'),show:col('hiện')};
+  P=[];CARS={};
+  for(const r of rows.slice(h+1)){
+    const g=k=>ix[k]<0?'':(r[ix[k]]||'').trim();
+    if(!g('n'))continue;
+    if(ix.show>=0&&/^(false|0|không)$/i.test(g('show')))continue;
+    const b=g('b'),m=g('m'),f=num(g('f')),t=num(g('t'))||f||9999;
+    const c=g('c')||'Khác';
+    const p={b:slug(b),m:slug(m),f:f||0,t,cat:c,ck:CATKEY[c.toLowerCase()]||'tien',n:g('n'),p:num(g('p')),o:num(g('o')),tag:g('tag'),img:safeUrl(g('img')),sp:safeUrl(g('sp')),tt:safeUrl(g('tt')),fit:!!b};
+    P.push(p);
+    if(b&&m){
+      const B=CARS[p.b]??={n:b,m:{}};const M=B.m[p.m]??={n:m,g:[]};
+      const gg=f?[f,t]:[0,9999];if(!M.g.some(x=>x[0]==gg[0]&&x[1]==gg[1]))M.g.push(gg);
+    }
+  }
+  for(const b in CARS)for(const m in CARS[b].m)CARS[b].m[m].g.sort((x,y)=>x[0]-y[0]);
+}
+
+const st={b:'',m:'',g:'',cat:''};
+const ICON={
+ tham:'<path d="M22 20h56l8 62H14z" fill="#262626" stroke="#f5b800" stroke-width="3"/><path d="M30 30h40M28 42h44M26 54h48M24 66h52" stroke="#f5b800" stroke-width="2" opacity=".55"/><path d="M22 20h56l2 14H20z" fill="#f5b800" opacity=".25"/>',
+ man:'<rect x="10" y="22" width="80" height="52" rx="6" fill="#262626" stroke="#f5b800" stroke-width="3"/><rect x="17" y="29" width="66" height="38" rx="2" fill="#0d0d0d"/><g fill="#f5b800"><rect x="22" y="34" width="12" height="12" rx="3"/><rect x="40" y="34" width="12" height="12" rx="3" opacity=".7"/><rect x="58" y="34" width="12" height="12" rx="3" opacity=".5"/><rect x="22" y="51" width="48" height="10" rx="3" opacity=".35"/></g>',
+ den:'<path d="M50 18a22 22 0 0 1 13 40v10H37V58a22 22 0 0 1 13-40z" fill="#262626" stroke="#f5b800" stroke-width="3"/><rect x="38" y="72" width="24" height="10" rx="3" fill="#f5b800"/><g stroke="#f5b800" stroke-width="3" stroke-linecap="round"><path d="M50 6v6M20 40h-8M88 40h-8M27 17l-5-5M73 17l5-5"/></g><circle cx="50" cy="40" r="9" fill="#f5b800" opacity=".8"/>',
+ op:'<rect x="12" y="38" width="76" height="24" rx="12" fill="#262626" stroke="#f5b800" stroke-width="3"/><rect x="20" y="44" width="60" height="6" rx="3" fill="#fff" opacity=".7"/><circle cx="78" cy="50" r="4" fill="#f5b800"/>',
+ rem:'<path d="M14 22h72v58H14z" fill="#262626" stroke="#f5b800" stroke-width="3"/><path d="M14 22c6 10 6 48 0 58M32 22c6 10 6 48 0 58M50 22c6 10 6 48 0 58M68 22c6 10 6 48 0 58" stroke="#f5b800" stroke-width="2" fill="none" opacity=".6"/><rect x="10" y="16" width="80" height="7" rx="3" fill="#f5b800"/>',
+ cam:'<rect x="14" y="30" width="72" height="40" rx="10" fill="#262626" stroke="#f5b800" stroke-width="3"/><circle cx="50" cy="50" r="14" fill="#0d0d0d" stroke="#f5b800" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="#f5b800" opacity=".8"/><circle cx="76" cy="38" r="3" fill="#d0021b"/><rect x="40" y="20" width="20" height="10" rx="3" fill="#f5b800" opacity=".6"/>',
+ tien:'<rect x="34" y="16" width="32" height="12" rx="3" fill="#f5b800"/><path d="M28 32h44l6 46a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="#262626" stroke="#f5b800" stroke-width="3"/><path d="M34 50c8-8 24-8 32 0" stroke="#f5b800" stroke-width="2" fill="none" opacity=".6"/><circle cx="50" cy="62" r="6" fill="#f5b800" opacity=".8"/>'
+};
+const icon=c=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+ICON[c]+'</svg>';
+const CAR_SVG='<svg viewBox="0 0 92 40" aria-hidden="true"><path d="M4 30l6-12c2-4 5-6 9-6h34c5 0 8 2 11 5l8 7 12 3c3 1 4 2 4 5v4H4z" fill="#f5b800"/><path d="M22 16h14v8H16zM40 16h12l9 8H40z" fill="#000" opacity=".75"/><circle cx="22" cy="34" r="6" fill="#000" stroke="#f5b800" stroke-width="2"/><circle cx="70" cy="34" r="6" fill="#000" stroke="#f5b800" stroke-width="2"/></svg>';
+
+const genLabel=g=>!g[0]?'Mọi đời':g[1]>=9999?'Từ '+g[0]:g[0]==g[1]?String(g[0]):g[0]+' – '+g[1];
+const genKey=(b,m,g)=>b+'-'+m+'-'+g[0]+'-'+g[1];
+function allGens(){const a=[];for(const b in CARS)for(const m in CARS[b].m)for(const g of CARS[b].m[m].g){const name=CARS[b].n+' '+CARS[b].m[m].n;a.push({k:genKey(b,m,g),b,m,g,label:name+' '+genLabel(g),txt:slug(name).replace(/-/g,' ')})}return a}
+let ALL=[];
+function productsFor(b,m,g){return P.filter(p=>!p.fit||(p.b===b&&p.m===m&&(!p.f||(p.f<=g[0]&&p.t>=g[1]))))}
+
+function renderBrands(){
+  const ks=Object.keys(CARS);
+  $('brands').innerHTML=ks.length?ks.map(b=>`<button class="chip" data-b="${b}" aria-pressed="${st.b===b}">${esc(CARS[b].n)}</button>`).join(''):'<span class="hint">Chưa có xe nào trong bảng</span>';
+}
+function renderModels(){
+  if(!st.b){$('models').innerHTML='<span class="hint">Chọn hãng trước</span>';return}
+  const ms=CARS[st.b].m;
+  $('models').innerHTML=Object.keys(ms).map(m=>`<button class="chip" data-m="${m}" aria-pressed="${st.m===m}">${esc(ms[m].n)}</button>`).join('');
+}
+function renderGens(){
+  if(!st.m){$('gens').innerHTML='<span class="hint">Chọn dòng xe trước</span>';return}
+  $('gens').innerHTML=CARS[st.b].m[st.m].g.map((g,i)=>`<button class="chip" data-g="${i}" aria-pressed="${st.g===i}">${genLabel(g)}</button>`).join('');
+}
+function curGen(){return st.m&&st.g!==''?CARS[st.b].m[st.m].g[st.g]:null}
+function card(p){
+  const qn=encodeURIComponent(p.n);
+  const off=p.o>p.p?Math.round((1-p.p/p.o)*100):0;
+  return `<article class="p">
+    <div class="img">${p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:icon(p.ck)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}${p.fit?'<span class="tag fit">Đúng xe</span>':''}</div>
+    <div class="body"><h3>${esc(p.n)}</h3>
+    <div class="price">${p.p?`<b>${vnd(p.p)}</b>`:'<b>Liên hệ</b>'}${off?`<s>${vnd(p.o)}</s><span class="off">-${off}%</span>`:''}</div>
+    <div class="buy"><a class="sp" href="${esc(p.sp||SHOPEE_SHOP)}">Mua Shopee</a><a class="tt" href="${esc(p.tt||TIKTOK_SHOP)}">Mua TikTok</a></div></div>
+  </article>`;
+}
+function renderOut(){
+  const g=curGen();
+  if(!g){
+    $('out').innerHTML=`<div class="empty">${CAR_SVG.replace('<svg','<svg style="width:160px"')}<h2 style="font-size:28px;color:#161616">Chưa chọn xe</h2><p>Chọn hãng, dòng và đời xe ở trên, hoặc gõ tên xe vào ô tìm kiếm.</p></div>`;
+    return;
+  }
+  const list=productsFor(st.b,st.m,g);
+  const cats=[...new Set(list.map(p=>p.cat))];
+  const shown=list.filter(p=>!st.cat||p.cat===st.cat);
+  const name=CARS[st.b].n+' '+CARS[st.b].m[st.m].n+' '+genLabel(g);
+  $('out').innerHTML=`
+  <div class="carbar"><div class="car">${CAR_SVG}<div><h2>${esc(name)}</h2><div class="n">${list.length} sản phẩm lắp vừa xe này</div></div></div>
+  <button class="copy" id="copy">Sao chép link gửi khách</button></div>
+  <div class="cats"><button class="chip" data-c="" aria-pressed="${!st.cat}">Tất cả</button>${cats.map((c,i)=>`<button class="chip" data-c="${i+1}" aria-pressed="${st.cat===c}">${esc(c)}</button>`).join('')}</div>
+  <div class="grid">${shown.map(card).join('')}</div>`;
+  $('out').dataset.cats=JSON.stringify(cats);
+}
+function render(){renderBrands();renderModels();renderGens();renderOut()}
+function setHash(){const g=curGen();if(g){const h=genKey(st.b,st.m,g);if(location.hash.slice(1)!==h)location.hash=h}}
+function fromHash(){
+  const hit=ALL.find(a=>a.k===decodeURIComponent(location.hash.slice(1)));
+  if(hit)pick(hit);
+  render();
+}
+function pick(a){st.b=a.b;st.m=a.m;st.g=CARS[a.b].m[a.m].g.indexOf(a.g);st.cat=''}
+const go=()=>$('shelf').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.b!==undefined){st.b=t.dataset.b;st.m='';st.g='';st.cat='';const ms=Object.keys(CARS[st.b].m);if(ms.length===1){st.m=ms[0];if(CARS[st.b].m[st.m].g.length===1)st.g=0}setHash();render()}
+  else if(t.dataset.m!==undefined){st.m=t.dataset.m;st.g='';st.cat='';if(CARS[st.b].m[st.m].g.length===1)st.g=0;setHash();render()}
+  else if(t.dataset.g!==undefined){st.g=+t.dataset.g;st.cat='';setHash();render();go()}
+  else if(t.dataset.c!==undefined){const cats=JSON.parse($('out').dataset.cats||'[]');st.cat=t.dataset.c?cats[t.dataset.c-1]:'';renderOut()}
+  else if(t.id==='copy'){
+    const link=location.href;
+    const done=()=>{$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1600)};
+    navigator.clipboard.writeText(link).then(done).catch(()=>{$('toast').textContent=link;done()});
+  }
+  else if(t.dataset.k){const a=ALL.find(x=>x.k===t.dataset.k);$('sug').hidden=true;$('q').value=a.label;pick(a);setHash();render();go()}
+});
+$('q').addEventListener('input',()=>{
+  const words=slug($('q').value).split('-').filter(Boolean);
+  if(!words.length){$('sug').hidden=true;return}
+  const hits=ALL.filter(a=>words.every(w=>/^\d{4}$/.test(w)?(+w>=a.g[0]&&+w<=a.g[1]):(a.txt+' '+a.txt.replace(/ /g,'')).includes(w))).slice(0,6);
+  $('sug').innerHTML=hits.length?hits.map(a=>`<button data-k="${esc(a.k)}">${esc(a.label)}</button>`).join(''):'<button disabled>Không tìm thấy xe phù hợp</button>';
+  $('sug').hidden=false;
+});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('sug').querySelector('button[data-k]');if(b)b.click()}if(e.key==='Escape')$('sug').hidden=true});
+addEventListener('hashchange',fromHash);
+
+function start(text,note){
+  try{load(text)}catch(err){load(DEMO);note='Không đọc được bảng sản phẩm, đang hiện dữ liệu mẫu.'}
+  ALL=allGens();
+  $('src').textContent=note;
+  if(!location.hash&&ALL[0]){pick(ALL[0])}
+  fromHash();
+}
+$('out').innerHTML='<div class="empty"><p>Đang tải sản phẩm…</p></div>';
+if(SHEET_CSV){
+  fetch(SHEET_CSV+(SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()})
+   .then(t=>start(t,'Cập nhật từ bảng sản phẩm của shop.'))
+   .catch(()=>start(DEMO,'Không tải được bảng sản phẩm, đang hiện dữ liệu mẫu.'));
+}else start(DEMO,'Đang hiện dữ liệu mẫu.');
+}
+</script>
+
+</body>
+</html>
