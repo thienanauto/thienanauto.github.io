@@ -317,6 +317,11 @@ header .qgo{position:absolute;right:4px;top:4px;bottom:4px;min-height:0;border-r
 .shelf .p{box-shadow:0 4px 16px rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.08)}#out .fitcard{box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .shelf .meta2 svg,.shelf .sortl svg{color:#111!important;stroke:#111}
 .subs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-2px 0 10px;padding:2px}.subs::-webkit-scrollbar{display:none}.subs .sc{flex:none;border:1px solid #d9d9d5;background:#fff;color:#333;border-radius:999px;padding:6px 12px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.06)}.subs .sc i{font-style:normal;color:#999;font-weight:500;margin-left:2px}.subs .sc[aria-pressed=true]{background:#111;color:#fff;border-color:#111}.subs .sc[aria-pressed=true] i{color:var(--gold)}
+#zdlg{width:min(420px,calc(100vw - 28px));border-radius:16px;overflow:visible}#zdlg .x{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;border:0;background:#f1f1f1;font-size:20px;cursor:pointer;z-index:2}
+#zdlg .zb{padding:18px 18px 16px}#zdlg .zh{display:flex;gap:10px;align-items:center;margin:0 34px 12px 0}#zdlg .zh .ic{width:40px;height:40px;border-radius:10px;flex:none}#zdlg .zh b{display:block;font:800 17px/1.2 Montserrat,"Be Vietnam Pro",sans-serif}#zdlg .zh small{color:#0068ff;font-weight:600;font-size:13px}
+#zdlg .zl{margin:0 0 6px;font-size:13px;color:#666}#zdlg .zm{margin:0 0 12px;white-space:pre-wrap;font:500 13.5px/1.5 "Be Vietnam Pro",sans-serif;background:#eef5ff;border:1px solid #cfe0ff;border-radius:12px 12px 12px 4px;padding:10px 12px;color:#111}
+#zdlg .zs{margin:0 0 14px;padding:0;list-style:none;counter-reset:z}#zdlg .zs li{counter-increment:z;position:relative;padding:4px 0 4px 32px;font-size:14px;line-height:1.4}#zdlg .zs li::before{content:counter(z);position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#000;font-weight:800;font-size:12.5px;display:grid;place-items:center}
+#zdlg .zgo{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;background:#0068ff;color:#fff;font:800 15.5px "Be Vietnam Pro",sans-serif;text-decoration:none}#zdlg .zgo .ic{width:22px;height:22px;border-radius:5px}#zdlg .zcp{display:block;width:100%;margin-top:8px;border:0;background:none;color:#555;font:600 13px "Be Vietnam Pro",sans-serif;text-decoration:underline;cursor:pointer;padding:6px}
 </style>
 </head>
 <body>
@@ -342,6 +347,7 @@ header .qgo{position:absolute;right:4px;top:4px;bottom:4px;min-height:0;border-r
 <footer><div class="wrap fgrid"><div class="fbrand"><img class="femb" alt=""><b id="c-fname">THIÊN ÂN AUTO</b><p id="c-foot">Xưởng sản xuất thảm taplo ô tô số 1 tại Việt Nam. Miễn phí giao hàng toàn quốc</p></div><div class="fct"><b>Liên hệ</b><a id="f-zl" target="_blank" rel="noopener"><i class="ic ic-zl"></i><span id="f-zlt">Zalo</span></a><a id="f-sp" target="_blank" rel="noopener"><i class="ic ic-sp"></i>Shopee</a><a id="f-tt" target="_blank" rel="noopener"><i class="ic ic-tt"></i>TikTok Shop</a></div></div><div class="wrap fcopy">© <span id="f-yr">2026</span> Thiên Ân Auto<br><span id="src"></span></div></footer>
 <a class="fab" id="fab" href="https://zalo.me/0373611879" aria-label="Chat Zalo với shop"><i class="ic ic-zl"></i></a>
 <dialog id="dlg" aria-label="Chi tiết sản phẩm"></dialog>
+<dialog id="zdlg" aria-label="Đặt hàng qua Zalo"></dialog>
 <div class="toast" id="toast" role="status">Đã sao chép link</div>
 
 <script>
@@ -884,6 +890,18 @@ const CK_IC=['<path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6z" fill
 const ckHtml=()=>{const a=String(C.cam_ket||'').split(/\s*;\s*/).filter(Boolean);return a.length?`<div class="ck3">${a.map((t,i)=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${CK_IC[i%3]}</svg><span>${t.split('|').map(esc).join('<br>')}</span></div>`).join('')}</div>`:''};
 const bandHtml=(p,v)=>{const pr=v?v.p:p.p,o=v?v.o:p.o,pc=o>pr?Math.round((1-pr/o)*100):0;return pr?`<div class="bp"><b>${!v&&p.from?'<small>Từ </small>':''}${vnd(pr)}</b>${pc?`<s>${vnd(o)}</s>`:''}</div>${pc?`<em>-${pc}%</em>`:''}`:'<div class="bp"><b>Liên hệ</b></div>'};
 const vselHtml=vs=>vs.length?`<div class="vsel"><p class="vt">${esc(C.ten_phan_loai||'Phân loại')} <span id="vname">· chạm để xem giá</span></p><div class="vg">${vs.map((v,i)=>`<button type="button" class="vc" data-v="${i}"${v.out?' disabled':''}>${esc(v.n)}</button>`).join('')}</div></div>`:'';
+
+function zaloAsk(msg){const z=$('zdlg');
+ z.innerHTML=`<button class="x" data-zx aria-label="Đóng">×</button><div class="zb"><div class="zh"><i class="ic ic-zl"></i><div><b>Đặt hàng qua Zalo</b><small>Giảm 10% khi đặt qua Zalo</small></div></div>
+ <p class="zl">Tin nhắn đặt hàng của anh/chị:</p><pre class="zm">${esc(msg)}</pre>
+ <ol class="zs"><li>Bấm <b>Chép &amp; mở Zalo</b> bên dưới</li><li>Trong khung chat Zalo, <b>chạm giữ</b> vào ô nhập tin nhắn → chọn <b>Dán</b></li><li>Bấm <b>Gửi</b>, shop sẽ trả lời ngay</li></ol>
+ <a class="zgo" href="${ZALO}" target="_blank" rel="noopener"><i class="ic ic-zl"></i>Chép &amp; mở Zalo</a><button type="button" class="zcp">Chỉ chép tin nhắn</button></div>`;
+ const cp=()=>{try{navigator.clipboard.writeText(msg).catch(()=>{})}catch(e){}try{const t=document.createElement('textarea');t.value=msg;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}catch(e){}};
+ z.querySelector('.zgo').onclick=()=>{cp();setTimeout(()=>z.close(),300)};
+ z.querySelector('.zcp').onclick=()=>{cp();toast('Đã chép tin nhắn',1800)};
+ z.querySelector('[data-zx]').onclick=()=>z.close();
+ z.onclick=e=>{if(e.target===z)z.close()};
+ if(z.showModal)z.showModal();else z.setAttribute('open','');}
 function openDlg(p){
   p.sel={};if(p.vers){const v0=p.vers[0];if(p.vers.length===1)p.sel.ver=v0.n;}
   const d=$('dlg'),many=p.imgs.length?p.imgs:(IS_DEMO?['','','']:['']),slides=many.map(u=>`<div class="slide">${u?`<img src="${esc(u)}" alt="">`:icon(p.ck)}</div>`).join('');
@@ -906,7 +924,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;renderOut()}});
 document.addEventListener('click',e=>{
   const ask=e.target.closest('[data-ask]');
-  if(ask){const p=LIST[+ask.dataset.ask];if(p){const inDlg=!!ask.closest('#dlg'),sl=inDlg&&p.sel||{};const L=['Chào shop, mình muốn đặt hàng (ưu đãi -10% qua Zalo):','• Sản phẩm: '+p.n];if(sl.ver)L.push('• Phiên bản: '+sl.ver);else if(p.vers&&p.vers.length>1)L.push('• Phiên bản: '+p.vers.map(v=>v.n).join(' / ')+' (chưa chọn)');if(sl.mat)L.push('• Chất liệu: '+sl.mat+(sl.price?' – '+vnd(sl.price):''));else L.push('• Giá: '+(p.p?(p.from?'từ ':'')+vnd(p.p):'liên hệ'));const msg=L.join('\n');try{navigator.clipboard.writeText(msg).then(()=>toast('Đã chép tin nhắn đặt hàng, mở Zalo rồi dán vào khung chat',3500)).catch(()=>{})}catch(err){}}return}
+  if(ask){const p=LIST[+ask.dataset.ask];if(p){const inDlg=!!ask.closest('#dlg'),sl=inDlg&&p.sel||{};const L=['Chào shop, mình muốn đặt hàng (ưu đãi -10% qua Zalo):','• Sản phẩm: '+p.n];if(sl.ver)L.push('• Phiên bản: '+sl.ver);else if(p.vers&&p.vers.length>1)L.push('• Phiên bản: '+p.vers.map(v=>v.n).join(' / ')+' (chưa chọn)');if(sl.mat)L.push('• Chất liệu: '+sl.mat+(sl.price?' – '+vnd(sl.price):''));else L.push('• Giá: '+(p.p?(p.from?'từ ':'')+vnd(p.p):'liên hệ'));const msg=L.join('\n');e.preventDefault();zaloAsk(msg);}return}
   const mua=e.target.closest('[data-mua],[data-close]');
   if(mua){const sh=mua.closest('.buy').querySelector('.sheet'),op=mua.hasAttribute('data-mua');document.querySelectorAll('.buy .sheet').forEach(x=>x.hidden=true);sh.hidden=!op;if(op)sh.querySelector('a').focus({preventScroll:true});return}
   if(!e.target.closest('.sheet'))document.querySelectorAll('.buy .sheet:not([hidden])').forEach(x=>x.hidden=true);
