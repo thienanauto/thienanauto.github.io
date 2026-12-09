@@ -260,6 +260,8 @@ dialog{box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .price b small,.band b small{font-size:.62em;font-weight:700;margin-right:2px}
 .vsel{margin:12px 0 2px}.vt{margin:0 0 8px;font-weight:700;font-size:14px;color:#111}.vt span{font-weight:500;color:#777}
 .vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.vc{border:1.5px solid #ddd;background:#fff;color:#222;border-radius:9px;padding:7px 10px;font:600 13px/1.25 "Be Vietnam Pro",sans-serif;cursor:pointer;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}.vc small{font-size:12.5px;font-weight:800;color:#d32f2f}
+.vg.v2{display:grid!important;grid-template-columns:1fr 1fr}.vg.v2 .vc{flex-direction:column!important;align-items:flex-start!important;border-radius:10px!important;min-height:44px!important;padding:6px 11px!important}.vg.v2 .vc small{font-size:12px;font-weight:700;color:#d32f2f}
+.sug .sh{padding:8px 14px 4px;font:700 11px 'Be Vietnam Pro',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#888;background:#fafafa;border-top:1px solid var(--line)}.sug .sh:first-child{border-top:0}.sug button.sp{display:flex;gap:10px;align-items:center}.sug .sp img{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:none;background:#f2f2f2}.sug .sp span{flex:1;min-width:0}.sug .sp small{display:block;font-size:12px;color:#d32f2f;font-weight:700}
 .vc.on{border-color:var(--gold);background:#fff8e1;color:#000;box-shadow:0 0 0 1px var(--gold)}.vc:disabled{opacity:.45;cursor:not-allowed}.vc:disabled span{text-decoration:line-through}.vc:disabled small{color:#777}.vc i{font-style:normal;font-size:11px;text-decoration:none}
 .ck3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 4px}.ck3 div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;background:#111;color:#fff;border-radius:10px;padding:9px 4px;font-size:11.5px;font-weight:600;line-height:1.25}.ck3 svg{width:22px;height:22px;color:var(--gold)}
 
@@ -351,7 +353,7 @@ button.zsq{border:0;cursor:pointer;font-family:inherit;color:#fff}
     <div><b id="c-name">THIÊN ÂN AUTO</b><span id="c-tag">Phụ kiện xe hơi</span></div></div>
   <div class="qbox">
     <p class="qt">Tìm nhanh phụ kiện</p>
-    <div class="search"><input id="q" type="search" placeholder="Tìm nhanh: Xpander 2017" autocomplete="off" aria-label="Tìm nhanh xe"><button class="qgo" id="qgo" type="button" aria-label="Tìm">Tìm</button><div class="sug" id="sug" hidden></div></div>
+    <div class="search"><input id="q" type="search" placeholder="Tìm xe hoặc sản phẩm: Xpander, camping…" autocomplete="off" aria-label="Tìm nhanh xe hoặc sản phẩm"><button class="qgo" id="qgo" type="button" aria-label="Tìm">Tìm</button><div class="sug" id="sug" hidden></div></div>
   </div>
 </div></header>
 
@@ -382,7 +384,7 @@ const C={
   chan_trang:'Giao hàng toàn quốc qua Shopee và TikTok Shop.',
   cam_ket:['Chuẩn form','Đổi trả 15 ngày','Freeship toàn quốc'],
   cau_hoi_zalo:'Chào shop, mình muốn đặt hàng: {sp} cho xe {xe} (ưu đãi -10% khi đặt qua Zalo).',
-  nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc vô lăng':'Màu sắc','Thùng Camping':'Phân loại'},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
+  nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc vô lăng':'Màu sắc'},phan_loai_2_cap:{'Thùng Camping':['Màu sắc','Dung tích']},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
   dac_diem_mac_dinh:{'Thảm taplo':['Cắt laser chuẩn form 100%','Đế hạt silicon/đế đúc Platinum','Tặng logo inox/dập nhiệt tùy chất liệu','3 lớp chất liệu (nhung/da – PE cách nhiệt – đế chống trượt)']},
   hang_xe:["Toyota", "Hyundai", "Kia", "Mazda", "Ford", "Honda", "Mitsubishi", "VinFast", "Suzuki", "Nissan", "Isuzu", "Peugeot", "Chevrolet", "MG", "Subaru", "Volkswagen", "BYD", "Geely", "Daewoo", "JAC", "Jaecoo", "Lynk&Co", "Omoda", "Wuling"],
   anh_xe:{},
@@ -1834,7 +1836,7 @@ Dễ lắp đặt",Bò phối đen=399000/498750|img/vl-c1.webp; Kem phối đen
 ,,,,,Thùng Camping,36–60 lít,Chuẩn,,,,img/cp-chinh.webp,,,,,TRUE,Thùng camping gấp gọn nắp gỗ,"Thùng camping gấp gọn nắp gỗ MDF, dung tích 36 hoặc 60 lít, nhựa PP bền nhẹ. Gấp gọn chỉ vài giây, để cốp xe không chiếm chỗ; nắp gỗ dùng làm bàn ăn, bàn pha trà hoặc ghế ngồi khi dã ngoại. Có bản kèm miếng lót PVC đựng nước, ướp lạnh.","Gấp gọn chỉ vài giây, tiện mang đi du lịch
 Nắp gỗ MDF chịu lực tốt – ngồi, làm bàn ăn, bàn pha trà
 Dung tích lớn 36–60 lít, đựng đồ ăn, nước uống, dụng cụ cắm trại
-Tay cầm 2 bên, khóa chắc chắn, dễ di chuyển",Đen 36L=543000/678750|img/cp-v1.webp; Đen 36L + Miếng lót=649000/811250|img/cp-v3.webp; Đen 60L=696000/870000|img/cp-v2.webp; Đen 60L + Miếng lót=809000/1011250|img/cp-v4.webp; Trắng 36L=543000/678750|img/cp-v5.webp; Trắng 36L + Miếng lót=649000/811250|img/cp-v7.webp; Trắng 60L=696000/870000|img/cp-v6.webp; Trắng 60L + Miếng lót=809000/1011250|img/cp-v8.webp,img/cp-chinh.webp img/cp-p2.webp img/cp-p3.webp img/cp-p4.webp img/cp-p5.webp img/cp-p6.webp img/cp-p7.webp img/cp-p8.webp img/cp-p9.webp
+Tay cầm 2 bên, khóa chắc chắn, dễ di chuyển",Đen / 36L=543000/678750|img/cp-v1.webp; Đen / 36L + Miếng lót=649000/811250|img/cp-v3.webp; Đen / 60L=696000/870000|img/cp-v2.webp; Đen / 60L + Miếng lót=809000/1011250|img/cp-v4.webp; Trắng / 36L=543000/678750|img/cp-v5.webp; Trắng / 36L + Miếng lót=649000/811250|img/cp-v7.webp; Trắng / 60L=696000/870000|img/cp-v6.webp; Trắng / 60L + Miếng lót=809000/1011250|img/cp-v8.webp,img/cp-chinh.webp img/cp-p2.webp img/cp-p3.webp img/cp-p4.webp img/cp-p5.webp img/cp-p6.webp img/cp-p7.webp img/cp-p8.webp img/cp-p9.webp
 `;
 
 const $=id=>document.getElementById(id);
@@ -1908,7 +1910,7 @@ const CAR_SVG='<svg viewBox="0 0 92 40" aria-hidden="true"><path d="M4 30l6-12c2
 const genLabel=g=>(!g[0]?'Mọi đời':g[1]>=9999?'Từ '+g[0]:g[0]==g[1]?String(g[0]):g[0]+' – '+g[1])+(g[2]||'');
 const genKey=(b,m,g)=>b+'-'+m+'-'+g[0]+'-'+g[1];
 function allGens(){const a=[];for(const b in CARS)for(const m in CARS[b].m)for(const g of CARS[b].m[m].g){const name=CARS[b].n+' '+CARS[b].m[m].n;a.push({k:genKey(b,m,g),b,m,g,label:name+' '+genLabel(g),txt:slug(name).replace(/-/g,' ')})}return a}
-let ALL=[];
+let ALL=[],SUGP=[];
 function productsFor(b,m,g){return P.filter(p=>!p.fit||(p.b===b&&p.m===m&&(!p.f||(p.f<=g[0]&&p.t>=g[1]))))}
 
 const mono=n=>{const u=BRAND_LOGO[n]||BRAND_LOGO[Object.keys(BRAND_LOGO).find(k=>slug(k)===slug(n))]||'';const lg=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:safeUrl(u);return `<span class="mono">${lg?`<img src="${esc(lg)}" alt="">`:esc(n.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`};
@@ -1990,7 +1992,12 @@ function fixVs(p){if(!p.vs.length)return;const ps=p.vs.filter(v=>!v.out&&v.p).ma
 const CK_IC=['<path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 11.8l2.3 2.3 4.2-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>','<path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>','<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 12.2l2.5 2.5 4.9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'];
 const ckHtml=()=>{const a=String(C.cam_ket||'').split(/\s*;\s*/).filter(Boolean);return a.length?`<div class="ck3">${a.map((t,i)=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${CK_IC[i%3]}</svg><span>${t.split('|').map(esc).join('<br>')}</span></div>`).join('')}</div>`:''};
 const bandHtml=(p,v)=>{const pr=v?v.p:p.p,o=v?v.o:p.o,pc=o>pr?Math.round((1-pr/o)*100):0;return pr?`<div class="bp"><b>${!v&&p.from?'<small>Từ </small>':''}${vnd(pr)}</b>${pc?`<s>${vnd(o)}</s>`:''}</div>${pc?`<em>-${pc}%</em>`:''}`:'<div class="bp"><b>Liên hệ</b></div>'};
-let VLBL='';const vselHtml=vs=>vs.length?`<div class="vsel"><p class="vt">${esc(VLBL||C.ten_phan_loai||'Phân loại')} <span id="vname">· chạm để xem giá</span></p><div class="vg">${vs.map((v,i)=>`<button type="button" class="vc" data-v="${i}"${v.out?' disabled':''}>${esc(v.n)}</button>`).join('')}</div></div>`:'';
+let VLBL='',VL2=null;const vsplit=vs=>vs.length>1&&vs.every(v=>v.n.includes(' / '))?vs.map(v=>v.n.split(' / ').map(x=>x.trim())):null;
+const vselHtml=vs=>{const sp=vsplit(vs);if(sp){const L=VL2||['Màu sắc','Loại'],A=[...new Set(sp.map(x=>x[0]))],B=[...new Set(sp.map(x=>x[1]))];
+ const pB=b=>{const ps=vs.filter((v,i)=>sp[i][1]===b&&!v.out&&v.p).map(v=>v.p);return ps.length?Math.min(...ps):0};
+ const outA=a=>vs.every((v,i)=>sp[i][0]!==a||v.out),outB=b=>vs.every((v,i)=>sp[i][1]!==b||v.out);
+ return `<div class="vsel"><p class="vt">${esc(L[0])} <span id="vn0">· chọn ${esc(L[0].toLowerCase())}</span></p><div class="vg">${A.map(a=>`<button type="button" class="vc" data-ax="0" data-av="${esc(a)}"${outA(a)?' disabled':''}>${esc(a)}</button>`).join('')}</div></div><div class="vsel"><p class="vt">${esc(L[1])} <span id="vn1">· chọn ${esc(L[1].toLowerCase())}</span></p><div class="vg v2">${B.map(b=>{const pr=pB(b);return `<button type="button" class="vc" data-ax="1" data-av="${esc(b)}"${outB(b)?' disabled':''}><span>${esc(b)}</span>${pr?`<small>${vnd(pr)}</small>`:''}</button>`}).join('')}</div></div>`}
+ return vs.length?`<div class="vsel"><p class="vt">${esc(VLBL||C.ten_phan_loai||'Phân loại')} <span id="vname">· chạm để xem giá</span></p><div class="vg">${vs.map((v,i)=>`<button type="button" class="vc" data-v="${i}"${v.out?' disabled':''}>${esc(v.n)}</button>`).join('')}</div></div>`:''};
 
 function zaloAsk(msg,Z){const z=$('zdlg');Z=Z||{};
  const pg=Z.pr?`<span class="pg"><s>${Z.fr?'từ ':''}${vnd(Z.pr)}</s> → <span class="hp">${vnd(Z.nw)}</span> <span class="tg">-10%</span></span>`:'liên hệ';
@@ -2010,7 +2017,7 @@ function zaloAsk(msg,Z){const z=$('zdlg');Z=Z||{};
  z.onclick=e=>{if(e.target===z)z.close()};
  if(z.showModal)z.showModal();else z.setAttribute('open','');}
 function openDlg(p){
-  p.sel={};VLBL=(C.ten_phan_loai_theo_loai||{})[p.cat]||'';if(p.vers){const v0=p.vers[0];if(p.vers.length===1)p.sel.ver=v0.n;}
+  p.sel={};VLBL=(C.ten_phan_loai_theo_loai||{})[p.cat]||'';VL2=(C.phan_loai_2_cap||{})[p.cat]||null;if(p.vers){const v0=p.vers[0];if(p.vers.length===1)p.sel.ver=v0.n;}
   const d=$('dlg'),many=p.imgs.length?p.imgs:(IS_DEMO?['','','']:['']),slides=many.map(u=>`<div class="slide">${u?`<img src="${esc(u)}" alt="">`:icon(p.ck)}</div>`).join('');
   const n=many.length;
   d.innerHTML=`<button class="x" data-x aria-label="Đóng">×</button><div class="dlg">
@@ -2021,7 +2028,11 @@ function openDlg(p){
    ${p.vers&&p.vers.length>1?`<div class="vsel"><p class="vt">Phiên bản <span id="pvname">· chọn đúng bản xe</span></p><div class="vg">${p.vers.map((v,i)=>`<button type="button" class="vc pv" data-pv="${i}">${esc(v.n)}</button>`).join('')}</div></div>`:''}<div id="vbox">${vselHtml(p.vs)}</div>${p.ft.length?`<ul class="bl">${p.ft.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}
    ${buyHtml(p,LIST.indexOf(p))}</div></div></div>`;
   const cur={vs:p.vers?p.vers[0].vs:p.vs};
-  const bindVc=()=>d.querySelectorAll('#vbox .vc').forEach(b=>b.onclick=()=>{const v=cur.vs[+b.dataset.v];p.sel.mat=v.n;p.sel.price=v.p;d.querySelectorAll('#vbox .vc').forEach(x=>x.classList.toggle('on',x===b));$('band').innerHTML=bandHtml(p,v);$('vname').textContent='· '+v.n;const f=d.querySelector('.slide img');if(f){if(!f.dataset.o)f.dataset.o=f.src;f.src=v.im||f.dataset.o;const tr=$('track');tr.scrollTo({left:0,behavior:'smooth'});if(v.im&&d.scrollTop>tr.offsetTop+40)d.scrollTo({top:0,behavior:'smooth'})}});bindVc();
+  const showIm=im=>{const f=d.querySelector('.slide img');if(f){if(!f.dataset.o)f.dataset.o=f.src;f.src=im||f.dataset.o;const tr=$('track');tr.scrollTo({left:0,behavior:'smooth'});if(im&&d.scrollTop>tr.offsetTop+40)d.scrollTo({top:0,behavior:'smooth'})}};
+  const bind2=()=>{const sp=vsplit(cur.vs);if(!sp)return false;const pick=p.sel.pk=['',''];d.querySelectorAll('#vbox .vc').forEach(b=>b.onclick=()=>{const ax=+b.dataset.ax;pick[ax]=b.dataset.av;d.querySelectorAll(`#vbox .vc[data-ax="${ax}"]`).forEach(x=>x.classList.toggle('on',x===b));$('vn'+ax).textContent='· '+pick[ax];
+   d.querySelectorAll('#vbox .vc').forEach(x=>{const o=+x.dataset.ax,ok=!pick[1-o]||cur.vs.some((v,i)=>sp[i][o]===x.dataset.av&&sp[i][1-o]===pick[1-o]&&!v.out);x.disabled=!ok&&!x.classList.contains('on')||cur.vs.every((v,i)=>sp[i][o]!==x.dataset.av||v.out)});
+   const i=sp.findIndex(x=>x[0]===pick[0]&&x[1]===pick[1]);if(i>=0){const v=cur.vs[i];p.sel.mat=pick.join(' / ');p.sel.price=v.p;$('band').innerHTML=bandHtml(p,v);showIm(v.im)}else{p.sel.mat='';p.sel.price=0;const j=sp.findIndex(x=>x[ax]===pick[ax]);if(j>=0)showIm(cur.vs[j].im)}});return true};
+  const bindVc=()=>{if(bind2())return;d.querySelectorAll('#vbox .vc').forEach(b=>b.onclick=()=>{const v=cur.vs[+b.dataset.v];p.sel.mat=v.n;p.sel.price=v.p;d.querySelectorAll('#vbox .vc').forEach(x=>x.classList.toggle('on',x===b));$('band').innerHTML=bandHtml(p,v);$('vname').textContent='· '+v.n;const f=d.querySelector('.slide img');if(f){if(!f.dataset.o)f.dataset.o=f.src;f.src=v.im||f.dataset.o;const tr=$('track');tr.scrollTo({left:0,behavior:'smooth'});if(v.im&&d.scrollTop>tr.offsetTop+40)d.scrollTo({top:0,behavior:'smooth'})}})};bindVc();
   d.querySelectorAll('.pv').forEach(b=>b.onclick=()=>{const v=p.vers[+b.dataset.pv];d.querySelectorAll('.pv').forEach(x=>x.classList.toggle('on',x===b));$('pvname').textContent='· '+v.n;p.sel.ver=v.n;p.sel.mat='';p.sel.price=0;p.sel.sp=v.sp;cur.vs=v.vs;$('vbox').innerHTML=vselHtml(v.vs);bindVc();$('band').innerHTML=bandHtml({...p,p:v.p,o:v.o,from:v.from});d.querySelectorAll('.buy .sp').forEach(a=>{if(v.sp)a.href=v.sp});d.querySelectorAll('.buy .tt').forEach(a=>{if(v.tt)a.href=v.tt})});
   const tr=$('track');tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);d.querySelectorAll('.dots i').forEach((x,j)=>x.classList.toggle('on',i===j));const c=$('gcnt');if(c)c.textContent=(i+1)+'/'+n},{passive:true});
   if(d.showModal)d.showModal();else d.setAttribute('open','');{const s=d.querySelector('.fitchip span');if(s){let f=parseFloat(getComputedStyle(s).fontSize);while(s.scrollWidth>s.clientWidth&&f>10.5){f-=.5;s.style.fontSize=f+'px'}const lv=s.querySelector('.lv');if(lv&&s.scrollWidth>s.clientWidth){lv.remove();while(s.scrollWidth>s.clientWidth&&f>9.5){f-=.5;s.style.fontSize=f+'px'}}}}
@@ -2031,7 +2042,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;renderOut()}});
 document.addEventListener('click',e=>{
   const ask=e.target.closest('[data-ask]');
-  if(ask){const p=LIST[+ask.dataset.ask];if(p){const inDlg=!!ask.closest('#dlg'),sl=inDlg&&p.sel||{};const L=['Chào shop, mình muốn đặt hàng (ưu đãi -10% qua Zalo):','• Sản phẩm: '+p.n];if(sl.ver)L.push('• Phiên bản: '+sl.ver);else if(p.vers&&p.vers.length>1)L.push('• Phiên bản: '+p.vers.map(v=>v.n).join(' / ')+' (chưa chọn)');{const LB=((C.ten_phan_loai_theo_loai||{})[p.cat])||'Chất liệu',vv=(p.vers&&sl.ver&&(p.vers.find(v=>v.n===sl.ver)||{}).vs)||p.vs||[];if(sl.mat)L.push('• '+LB+': '+sl.mat);else if(vv.length)L.push('• '+LB+': '+vv.filter(v=>!v.out).map(v=>v.n).join(' / ')+' (chưa chọn)');}const pr=sl.price||p.p,fr=!sl.price&&p.from,nw=Math.round(pr*0.9/100)*100,Z={pr,nw,fr};L.push('• Giá: '+(pr?(fr?'từ ':'')+vnd(pr)+' → '+vnd(nw)+' (-10% Zalo)':'liên hệ'));const msg=L.join('\n');e.preventDefault();zaloAsk(msg,Z);}else window.open(ZALO,'_blank');return}
+  if(ask){const p=LIST[+ask.dataset.ask];if(p){const inDlg=!!ask.closest('#dlg'),sl=inDlg&&p.sel||{};const L=['Chào shop, mình muốn đặt hàng (ưu đãi -10% qua Zalo):','• Sản phẩm: '+p.n];if(sl.ver)L.push('• Phiên bản: '+sl.ver);else if(p.vers&&p.vers.length>1)L.push('• Phiên bản: '+p.vers.map(v=>v.n).join(' / ')+' (chưa chọn)');{const LB=((C.ten_phan_loai_theo_loai||{})[p.cat])||'Chất liệu',vv=(p.vers&&sl.ver&&(p.vers.find(v=>v.n===sl.ver)||{}).vs)||p.vs||[];const sp2=vsplit(vv);if(sp2){const L2=(C.phan_loai_2_cap||{})[p.cat]||['Màu sắc','Loại'],pk=sl.pk||['',''];[0,1].forEach(a=>{const ops=[...new Set(sp2.filter((x,i)=>!vv[i].out).map(x=>x[a]))];L.push('• '+L2[a]+': '+(pk[a]||ops.join(' / ')+' (chưa chọn)'))})}else if(sl.mat)L.push('• '+LB+': '+sl.mat);else if(vv.length)L.push('• '+LB+': '+vv.filter(v=>!v.out).map(v=>v.n).join(' / ')+' (chưa chọn)');}const pr=sl.price||p.p,fr=!sl.price&&p.from,nw=Math.round(pr*0.9/100)*100,Z={pr,nw,fr};L.push('• Giá: '+(pr?(fr?'từ ':'')+vnd(pr)+' → '+vnd(nw)+' (-10% Zalo)':'liên hệ'));const msg=L.join('\n');e.preventDefault();zaloAsk(msg,Z);}else window.open(ZALO,'_blank');return}
   const mua=e.target.closest('[data-mua],[data-close]');
   if(mua){const sh=mua.closest('.buy').querySelector('.sheet'),op=mua.hasAttribute('data-mua');document.querySelectorAll('.buy .sheet').forEach(x=>x.hidden=true);sh.hidden=!op;if(op)sh.querySelector('a').focus({preventScroll:true});return}
   if(!e.target.closest('.sheet'))document.querySelectorAll('.buy .sheet:not([hidden])').forEach(x=>x.hidden=true);
@@ -2051,17 +2062,20 @@ document.addEventListener('click',e=>{
     const link=location.href;
     const msg=curGen()?'Đã sao chép link xe '+carName():'Đã sao chép link trang';navigator.clipboard.writeText(link).then(()=>toast(msg)).catch(()=>toast(link,4000));
   }
+  else if(t.dataset.sp!==undefined){const p=SUGP[+t.dataset.sp];$('sug').hidden=true;if(p){if(!LIST.includes(p))LIST.push(p);openDlg(p)}}
   else if(t.dataset.k){const a=ALL.find(x=>x.k===t.dataset.k);$('sug').hidden=true;$('q').value=a.label;pick(a);setHash();render();go()}
 });
 $('q').addEventListener('input',()=>{
   const words=slug($('q').value).split('-').filter(Boolean);
   if(!words.length){$('sug').hidden=true;return}
-  const hits=ALL.filter(a=>words.every(w=>/^\d{4}$/.test(w)?(+w>=a.g[0]&&+w<=a.g[1]):(a.txt+' '+a.txt.replace(/ /g,'')).includes(w))).slice(0,6);
-  $('sug').innerHTML=hits.length?hits.map(a=>`<button data-k="${esc(a.k)}">${esc(a.label)}</button>`).join(''):'<button disabled>Không tìm thấy xe phù hợp</button>';
+  const hits=ALL.filter(a=>words.every(w=>/^\d{4}$/.test(w)?(+w>=a.g[0]&&+w<=a.g[1]):(a.txt+' '+a.txt.replace(/ /g,'')).includes(w))).slice(0,5);
+  const g=curGen(),pool=[...new Set([...P.filter(p=>!p.fit),...(g?productsFor(st.b,st.m,g):[])])];
+  const ph=pool.filter(p=>{const t=slug(p.n+' '+p.cat+' '+(p.sub||'')).replace(/-/g,' ');return words.every(w=>(t+' '+t.replace(/ /g,'')).includes(w))}).slice(0,4);SUGP=ph;
+  $('sug').innerHTML=(hits.length?'<div class="sh">Xe</div>'+hits.map(a=>`<button data-k="${esc(a.k)}">${esc(a.label)}</button>`).join(''):'')+(ph.length?'<div class="sh">Sản phẩm</div>'+ph.map((p,i)=>`<button class="sp" data-sp="${i}">${p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="">`:''}<span>${esc(p.n)}${p.p?`<small>${p.from?'Từ ':''}${vnd(p.p)}</small>`:''}</span></button>`).join(''):'')||'<button disabled>Không tìm thấy xe hoặc sản phẩm phù hợp</button>';
   $('sug').hidden=false;
 });
-$('qgo').addEventListener('click',()=>{$('q').dispatchEvent(new Event('input'));const b=$('sug').querySelector('button[data-k]');if(b)b.click();else $('q').focus()});
-$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('sug').querySelector('button[data-k]');if(b)b.click()}if(e.key==='Escape')$('sug').hidden=true});
+$('qgo').addEventListener('click',()=>{$('q').dispatchEvent(new Event('input'));const b=$('sug').querySelector('button[data-k],button[data-sp]');if(b)b.click();else $('q').focus()});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('sug').querySelector('button[data-k],button[data-sp]');if(b)b.click()}if(e.key==='Escape')$('sug').hidden=true});
 addEventListener('hashchange',fromHash);
 
 function start(text,note){
