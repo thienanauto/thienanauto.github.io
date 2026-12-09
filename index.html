@@ -297,6 +297,7 @@ header .qgo{position:absolute;right:4px;top:4px;bottom:4px;min-height:0;border-r
 #zdlg .zpr b{color:#e0262d;font:800 22px/1 Montserrat,"Be Vietnam Pro",sans-serif}
 #zdlg .zpr em{font-style:normal;display:inline-flex;align-items:center;height:22px;background:#e0262d;color:#fff;font-weight:800;font-size:12px;line-height:1;border-radius:6px;padding:0 6px}
 #zdlg .zs .zimg{max-width:240px;margin:0}
+#zdlg .nc{color:#d97706;font-weight:800;white-space:nowrap}
 </style>
 <style>
 .fitcard .fc-car{width:clamp(130px,27vw,270px)!important}@media(max-width:600px){.fitcard .fc-car{width:42%!important}}
@@ -919,7 +920,7 @@ let VLBL='';const vselHtml=vs=>vs.length?`<div class="vsel"><p class="vt">${esc(
 
 function zaloAsk(msg,Z){const z=$('zdlg');Z=Z||{};
  const pg=Z.pr?`<span class="pg"><s>${Z.fr?'từ ':''}${vnd(Z.pr)}</s> → <span class="hp">${vnd(Z.nw)}</span> <span class="tg">-10%</span></span>`:'liên hệ';
- const bub=msg.split('\n').map(l=>{if(/^• Giá:/.test(l))return `<div class="ln">• Giá: ${pg}</div>`;const m=l.match(/^(• [^:]+: )(.*)$/);return `<div class="ln">${m?esc(m[1])+'<b>'+esc(m[2]).replace(/-/g,'\u2011')+'</b>':esc(l)}</div>`}).join('');
+ const bub=msg.split('\n').map(l=>{if(/^• Giá:/.test(l))return `<div class="ln">• Giá: ${pg}</div>`;const m=l.match(/^(• [^:]+: )(.*)$/);return `<div class="ln">${m?esc(m[1])+'<b>'+esc(m[2]).replace(/-/g,'\u2011').replace(/ \(chưa chọn\)$/,'</b> <span class="nc">(chưa chọn)</span><b>')+'</b>':esc(l)}</div>`}).join('');
  z.innerHTML=`<button class="x" data-zx aria-label="Đóng">×</button><div class="zb"><div class="zh"><i class="ic ic-zl"></i><div><b>Đặt hàng qua Zalo</b><small>Giảm thêm 10% khi đặt qua Zalo</small></div></div>
  ${Z.pr?`<div class="zpr"><span>Giá Zalo</span><s>${Z.fr?'từ ':''}${vnd(Z.pr)}</s><b>${vnd(Z.nw)}</b><em>-10%</em></div>`:''}
  <ol class="zs"><li><p class="t">Sao chép tin nhắn <button type="button" class="zpil">⧉ Sao chép</button></p><div class="zm">${bub}</div></li>
@@ -956,7 +957,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 document.addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;renderOut()}});
 document.addEventListener('click',e=>{
   const ask=e.target.closest('[data-ask]');
-  if(ask){const p=LIST[+ask.dataset.ask];if(p){const inDlg=!!ask.closest('#dlg'),sl=inDlg&&p.sel||{};const L=['Chào shop, mình muốn đặt hàng (ưu đãi -10% qua Zalo):','• Sản phẩm: '+p.n];if(sl.ver)L.push('• Phiên bản: '+sl.ver);else if(p.vers&&p.vers.length>1)L.push('• Phiên bản: '+p.vers.map(v=>v.n).join(' / ')+' (chưa chọn)');if(sl.mat)L.push('• '+(((C.ten_phan_loai_theo_loai||{})[p.cat])||'Chất liệu')+': '+sl.mat);const pr=sl.price||p.p,fr=!sl.price&&p.from,nw=Math.round(pr*0.9/100)*100,Z={pr,nw,fr};L.push('• Giá: '+(pr?(fr?'từ ':'')+vnd(pr)+' → '+vnd(nw)+' (-10% Zalo)':'liên hệ'));const msg=L.join('\n');e.preventDefault();zaloAsk(msg,Z);}else window.open(ZALO,'_blank');return}
+  if(ask){const p=LIST[+ask.dataset.ask];if(p){const inDlg=!!ask.closest('#dlg'),sl=inDlg&&p.sel||{};const L=['Chào shop, mình muốn đặt hàng (ưu đãi -10% qua Zalo):','• Sản phẩm: '+p.n];if(sl.ver)L.push('• Phiên bản: '+sl.ver);else if(p.vers&&p.vers.length>1)L.push('• Phiên bản: '+p.vers.map(v=>v.n).join(' / ')+' (chưa chọn)');{const LB=((C.ten_phan_loai_theo_loai||{})[p.cat])||'Chất liệu',vv=(p.vers&&sl.ver&&(p.vers.find(v=>v.n===sl.ver)||{}).vs)||p.vs||[];if(sl.mat)L.push('• '+LB+': '+sl.mat);else if(vv.length)L.push('• '+LB+': '+vv.filter(v=>!v.out).map(v=>v.n).join(' / ')+' (chưa chọn)');}const pr=sl.price||p.p,fr=!sl.price&&p.from,nw=Math.round(pr*0.9/100)*100,Z={pr,nw,fr};L.push('• Giá: '+(pr?(fr?'từ ':'')+vnd(pr)+' → '+vnd(nw)+' (-10% Zalo)':'liên hệ'));const msg=L.join('\n');e.preventDefault();zaloAsk(msg,Z);}else window.open(ZALO,'_blank');return}
   const mua=e.target.closest('[data-mua],[data-close]');
   if(mua){const sh=mua.closest('.buy').querySelector('.sheet'),op=mua.hasAttribute('data-mua');document.querySelectorAll('.buy .sheet').forEach(x=>x.hidden=true);sh.hidden=!op;if(op)sh.querySelector('a').focus({preventScroll:true});return}
   if(!e.target.closest('.sheet'))document.querySelectorAll('.buy .sheet:not([hidden])').forEach(x=>x.hidden=true);
