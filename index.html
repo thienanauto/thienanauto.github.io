@@ -382,7 +382,7 @@ const C={
   chan_trang:'Giao hàng toàn quốc qua Shopee và TikTok Shop.',
   cam_ket:['Chuẩn form','Đổi trả 15 ngày','Freeship toàn quốc'],
   cau_hoi_zalo:'Chào shop, mình muốn đặt hàng: {sp} cho xe {xe} (ưu đãi -10% khi đặt qua Zalo).',
-  nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc vô lăng':'Màu sắc'},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
+  nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc vô lăng':'Màu sắc','Thùng Camping':'Phân loại'},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
   dac_diem_mac_dinh:{'Thảm taplo':['Cắt laser chuẩn form 100%','Đế hạt silicon/đế đúc Platinum','Tặng logo inox/dập nhiệt tùy chất liệu','3 lớp chất liệu (nhung/da – PE cách nhiệt – đế chống trượt)']},
   hang_xe:["Toyota", "Hyundai", "Kia", "Mazda", "Ford", "Honda", "Mitsubishi", "VinFast", "Suzuki", "Nissan", "Isuzu", "Peugeot", "Chevrolet", "MG", "Subaru", "Volkswagen", "BYD", "Geely", "Daewoo", "JAC", "Jaecoo", "Lynk&Co", "Omoda", "Wuling"],
   anh_xe:{},
@@ -1831,6 +1831,10 @@ VinFast,MPV 7,2025,2026,,Bọc vô lăng,Da Nappa,Chuẩn,,,Size 36cm,img/vl-chi
 Kháng khuẩn, không bết tay khi đổ mồ hôi
 Thiết kế D-cut đáy phẳng
 Dễ lắp đặt",Bò phối đen=399000/498750|img/vl-c1.webp; Kem phối đen=399000/498750|img/vl-c2.webp; Cà phê phối đen=399000/498750|img/vl-c3.webp; Xám sáng phối đen=399000/498750|img/vl-c4.webp; Đen đồng màu=399000/498750|img/vl-c5.webp,img/vl-chinh.webp img/vl-36.webp img/vl-3d.webp img/vl-m1.webp img/vl-m2.webp img/vl-m3.webp img/vl-m4.webp img/vl-m5.webp
+,,,,,Thùng Camping,36–60 lít,Chuẩn,,,,img/cp-chinh.webp,,,,,TRUE,Thùng camping gấp gọn nắp gỗ,"Thùng camping gấp gọn nắp gỗ MDF, dung tích 36 hoặc 60 lít, nhựa PP bền nhẹ. Gấp gọn chỉ vài giây, để cốp xe không chiếm chỗ; nắp gỗ dùng làm bàn ăn, bàn pha trà hoặc ghế ngồi khi dã ngoại. Có bản kèm miếng lót PVC đựng nước, ướp lạnh.","Gấp gọn chỉ vài giây, tiện mang đi du lịch
+Nắp gỗ MDF chịu lực tốt – ngồi, làm bàn ăn, bàn pha trà
+Dung tích lớn 36–60 lít, đựng đồ ăn, nước uống, dụng cụ cắm trại
+Tay cầm 2 bên, khóa chắc chắn, dễ di chuyển",Đen 36L=543000/678750|img/cp-v1.webp; Đen 36L + Miếng lót=649000/811250|img/cp-v3.webp; Đen 60L=696000/870000|img/cp-v2.webp; Đen 60L + Miếng lót=809000/1011250|img/cp-v4.webp; Trắng 36L=543000/678750|img/cp-v5.webp; Trắng 36L + Miếng lót=649000/811250|img/cp-v7.webp; Trắng 60L=696000/870000|img/cp-v6.webp; Trắng 60L + Miếng lót=809000/1011250|img/cp-v8.webp,img/cp-chinh.webp img/cp-p2.webp img/cp-p3.webp img/cp-p4.webp img/cp-p5.webp img/cp-p6.webp img/cp-p7.webp img/cp-p8.webp img/cp-p9.webp
 `;
 
 const $=id=>document.getElementById(id);
@@ -1850,7 +1854,7 @@ function parseCSV(t){
   if(f||row.length){row.push(f);rows.push(row)}
   return rows;
 }
-const CATKEY={'thảm lót sàn':'tham','thảm taplo':'tham','màn hình':'man','đèn led':'den','ốp trang trí':'op','rèm che nắng':'rem','camera':'cam'};
+const CATKEY={'thảm lót sàn':'tham','thảm taplo':'tham','màn hình':'man','đèn led':'den','ốp trang trí':'op','rèm che nắng':'rem','camera':'cam','thùng camping':'thung'};
 let P=[],CARS={};
 let IS_DEMO=false;
 function load(text){IS_DEMO=false;
@@ -1892,6 +1896,7 @@ const ICON={
  op:'<rect x="12" y="38" width="76" height="24" rx="12" fill="#fff" stroke="#111" stroke-width="3"/><rect x="20" y="44" width="60" height="6" rx="3" fill="#111" opacity=".25"/><circle cx="78" cy="50" r="4" fill="#f5b800"/>',
  rem:'<path d="M14 22h72v58H14z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M14 22c6 10 6 48 0 58M32 22c6 10 6 48 0 58M50 22c6 10 6 48 0 58M68 22c6 10 6 48 0 58" stroke="#111" stroke-width="2" fill="none" opacity=".6"/><rect x="10" y="16" width="80" height="7" rx="3" fill="#f5b800"/>',
  cam:'<rect x="14" y="30" width="72" height="40" rx="10" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="50" cy="50" r="14" fill="#f1f1f1" stroke="#111" stroke-width="3"/><circle cx="50" cy="50" r="6" fill="#f5b800" opacity=".8"/><circle cx="76" cy="38" r="3" fill="#d0021b"/><rect x="40" y="20" width="20" height="10" rx="3" fill="#f5b800" opacity=".6"/>',
+ thung:'<rect x="14" y="40" width="72" height="40" rx="5" fill="#fff" stroke="#111" stroke-width="3"/><rect x="10" y="28" width="80" height="14" rx="4" fill="#f5b800" stroke="#111" stroke-width="3"/><path d="M40 54h20" stroke="#111" stroke-width="4" stroke-linecap="round"/>',
  tien:'<rect x="34" y="16" width="32" height="12" rx="3" fill="#f5b800"/><path d="M28 32h44l6 46a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M34 50c8-8 24-8 32 0" stroke="#111" stroke-width="2" fill="none" opacity=".6"/><circle cx="50" cy="62" r="6" fill="#f5b800" opacity=".8"/>'
 };
 const icon=c=>'<svg viewBox="0 0 100 100" aria-hidden="true">'+ICON[c]+'</svg>';
