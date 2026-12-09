@@ -260,6 +260,8 @@ dialog{box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .price b small,.band b small{font-size:.62em;font-weight:700;margin-right:2px}
 .vsel{margin:12px 0 2px}.vt{margin:0 0 8px;font-weight:700;font-size:14px;color:#111}.vt span{font-weight:500;color:#777}
 .vg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.vc{border:1.5px solid #ddd;background:#fff;color:#222;border-radius:9px;padding:7px 10px;font:600 13px/1.25 "Be Vietnam Pro",sans-serif;cursor:pointer;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px}.vc small{font-size:12.5px;font-weight:800;color:#d32f2f}
+.vgh{margin:12px 0 6px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#888}.vsel .vt+.vgh{margin-top:4px}
+.vg.g3{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px!important}.vg.g3 .vc{flex-direction:column!important;align-items:center!important;text-align:center;border-radius:10px!important;padding:5px 5px 7px!important;min-height:0!important;gap:1px;line-height:1.25}.vg.g3 .vc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px;display:block;margin-bottom:4px}.vg.g3 .vc small{font-size:11.5px;font-weight:700;color:#d32f2f}.vg.g3 .vc:disabled img{filter:grayscale(1)}
 .vg.v2{display:grid!important;grid-template-columns:1fr 1fr}.vg.v2 .vc{flex-direction:column!important;align-items:flex-start!important;border-radius:10px!important;min-height:44px!important;padding:6px 11px!important}.vg.v2 .vc small{font-size:12px;font-weight:700;color:#d32f2f}
 .sug .sh{padding:8px 14px 4px;font:700 11px 'Be Vietnam Pro',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#888;background:#fafafa;border-top:1px solid var(--line)}.sug .sh:first-child{border-top:0}.sug button.sp{display:flex;gap:10px;align-items:center}.sug .sp img{width:36px;height:36px;border-radius:6px;object-fit:cover;flex:none;background:#f2f2f2}.sug .sp span{flex:1;min-width:0}.sug .sp small{display:block;font-size:12px;color:#d32f2f;font-weight:700}
 .vc.on{border-color:var(--gold);background:#fff8e1;color:#000;box-shadow:0 0 0 1px var(--gold)}.vc:disabled{opacity:.45;cursor:not-allowed}.vc:disabled span{text-decoration:line-through}.vc:disabled small{color:#777}.vc i{font-style:normal;font-size:11px;text-decoration:none}
@@ -384,7 +386,7 @@ const C={
   chan_trang:'Giao hàng toàn quốc qua Shopee và TikTok Shop.',
   cam_ket:['Chuẩn form','Đổi trả 15 ngày','Freeship toàn quốc'],
   cau_hoi_zalo:'Chào shop, mình muốn đặt hàng: {sp} cho xe {xe} (ưu đãi -10% khi đặt qua Zalo).',
-  nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc vô lăng':'Màu sắc'},phan_loai_2_cap:{'Thùng Camping':['Màu sắc','Dung tích']},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
+  nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc vô lăng':'Màu sắc'},nhom_phan_loai:{'Thảm taplo':[['Tiêu chuẩn',''],['Platinum – cao cấp','platinum']]},phan_loai_2_cap:{'Thùng Camping':['Màu sắc','Dung tích']},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
   dac_diem_mac_dinh:{'Thảm taplo':['Cắt laser chuẩn form 100%','Đế hạt silicon/đế đúc Platinum','Tặng logo inox/dập nhiệt tùy chất liệu','3 lớp chất liệu (nhung/da – PE cách nhiệt – đế chống trượt)']},
   hang_xe:["Toyota", "Hyundai", "Kia", "Mazda", "Ford", "Honda", "Mitsubishi", "VinFast", "Suzuki", "Nissan", "Isuzu", "Peugeot", "Chevrolet", "MG", "Subaru", "Volkswagen", "BYD", "Geely", "Daewoo", "JAC", "Jaecoo", "Lynk&Co", "Omoda", "Wuling"],
   anh_xe:{},
@@ -1992,11 +1994,14 @@ function fixVs(p){if(!p.vs.length)return;const ps=p.vs.filter(v=>!v.out&&v.p).ma
 const CK_IC=['<path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 11.8l2.3 2.3 4.2-4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>','<path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12h6M12 9v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>','<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.3 12.2l2.5 2.5 4.9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'];
 const ckHtml=()=>{const a=String(C.cam_ket||'').split(/\s*;\s*/).filter(Boolean);return a.length?`<div class="ck3">${a.map((t,i)=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${CK_IC[i%3]}</svg><span>${t.split('|').map(esc).join('<br>')}</span></div>`).join('')}</div>`:''};
 const bandHtml=(p,v)=>{const pr=v?v.p:p.p,o=v?v.o:p.o,pc=o>pr?Math.round((1-pr/o)*100):0;return pr?`<div class="bp"><b>${!v&&p.from?'<small>Từ </small>':''}${vnd(pr)}</b>${pc?`<s>${vnd(o)}</s>`:''}</div>${pc?`<em>-${pc}%</em>`:''}`:'<div class="bp"><b>Liên hệ</b></div>'};
-let VLBL='',VL2=null;const vsplit=vs=>vs.length>1&&vs.every(v=>v.n.includes(' / '))?vs.map(v=>v.n.split(' / ').map(x=>x.trim())):null;
+let VLBL='',VL2=null,VCAT='';const vsplit=vs=>vs.length>1&&vs.every(v=>v.n.includes(' / '))?vs.map(v=>v.n.split(' / ').map(x=>x.trim())):null;
 const vselHtml=vs=>{const sp=vsplit(vs);if(sp){const L=VL2||['Màu sắc','Loại'],A=[...new Set(sp.map(x=>x[0]))],B=[...new Set(sp.map(x=>x[1]))];
  const pB=b=>{const ps=vs.filter((v,i)=>sp[i][1]===b&&!v.out&&v.p).map(v=>v.p);return ps.length?Math.min(...ps):0};
  const outA=a=>vs.every((v,i)=>sp[i][0]!==a||v.out),outB=b=>vs.every((v,i)=>sp[i][1]!==b||v.out);
  return `<div class="vsel"><p class="vt">${esc(L[0])} <span id="vn0">· chọn ${esc(L[0].toLowerCase())}</span></p><div class="vg">${A.map(a=>`<button type="button" class="vc" data-ax="0" data-av="${esc(a)}"${outA(a)?' disabled':''}>${esc(a)}</button>`).join('')}</div></div><div class="vsel"><p class="vt">${esc(L[1])} <span id="vn1">· chọn ${esc(L[1].toLowerCase())}</span></p><div class="vg v2">${B.map(b=>{const pr=pB(b);return `<button type="button" class="vc" data-ax="1" data-av="${esc(b)}"${outB(b)?' disabled':''}><span>${esc(b)}</span>${pr?`<small>${vnd(pr)}</small>`:''}</button>`}).join('')}</div></div>`}
+ if(vs.some(v=>v.im)){const G=(C.nhom_phan_loai||{})[VCAT]||[['','']],grp=v=>{let k=0;G.forEach((g,j)=>{if(j&&g[1]&&new RegExp(g[1],'i').test(v.n))k=j});return k};
+  const cell=i=>{const v=vs[i];return `<button type="button" class="vc" data-v="${i}"${v.out?' disabled':''}>${v.im?`<img src="${esc(v.im)}" alt="" loading="lazy">`:''}<span>${esc(v.n)}</span><small>${v.out?'Hết hàng':v.p?vnd(v.p):''}</small></button>`};
+  return `<div class="vsel"><p class="vt">${esc(VLBL||C.ten_phan_loai||'Phân loại')} <span id="vname">· chạm để xem giá</span></p>${G.map((g,j)=>{const ix=vs.map((v,i)=>i).filter(i=>grp(vs[i])===j).sort((a,b)=>vs[a].out-vs[b].out);return ix.length?`${G.length>1?`<p class="vgh">${esc(g[0])}</p>`:''}<div class="vg g3">${ix.map(cell).join('')}</div>`:''}).join('')}</div>`}
  return vs.length?`<div class="vsel"><p class="vt">${esc(VLBL||C.ten_phan_loai||'Phân loại')} <span id="vname">· chạm để xem giá</span></p><div class="vg">${vs.map((v,i)=>`<button type="button" class="vc" data-v="${i}"${v.out?' disabled':''}>${esc(v.n)}</button>`).join('')}</div></div>`:''};
 
 function zaloAsk(msg,Z){const z=$('zdlg');Z=Z||{};
@@ -2017,7 +2022,7 @@ function zaloAsk(msg,Z){const z=$('zdlg');Z=Z||{};
  z.onclick=e=>{if(e.target===z)z.close()};
  if(z.showModal)z.showModal();else z.setAttribute('open','');}
 function openDlg(p){
-  p.sel={};VLBL=(C.ten_phan_loai_theo_loai||{})[p.cat]||'';VL2=(C.phan_loai_2_cap||{})[p.cat]||null;if(p.vers){const v0=p.vers[0];if(p.vers.length===1)p.sel.ver=v0.n;}
+  p.sel={};VLBL=(C.ten_phan_loai_theo_loai||{})[p.cat]||'';VL2=(C.phan_loai_2_cap||{})[p.cat]||null;VCAT=p.cat;if(p.vers){const v0=p.vers[0];if(p.vers.length===1)p.sel.ver=v0.n;}
   const d=$('dlg'),many=p.imgs.length?p.imgs:(IS_DEMO?['','','']:['']),slides=many.map(u=>`<div class="slide">${u?`<img src="${esc(u)}" alt="">`:icon(p.ck)}</div>`).join('');
   const n=many.length;
   d.innerHTML=`<button class="x" data-x aria-label="Đóng">×</button><div class="dlg">
