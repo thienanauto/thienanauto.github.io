@@ -365,7 +365,7 @@ button.zsq{border:0;cursor:pointer;font-family:inherit;color:#fff}
 .bar{max-width:none}
 .grid .buy.d .mua{font-size:15.5px!important;font-weight:800!important;color:#000!important;letter-spacing:.01em;min-height:42px!important;opacity:1!important}
 #dlg.full{width:min(1300px,calc(100vw - 64px));max-width:1300px;height:auto;max-height:min(90svh,940px);margin:auto;border-radius:16px;box-shadow:0 0 0 2px var(--gold),0 0 28px rgba(245,184,0,.35),0 24px 70px rgba(0,0,0,.65)}
-#dlg.full .fbar{padding:14px 18px}#dlg.full .fbar [data-fb]{font-size:18px;padding:8px 12px 8px 4px}#dlg.full .fbar [data-fb] b{font-size:30px}#dlg.full .fbar .fm-b{font-size:16px!important;padding:11px 18px}#dlg.full .fbar .fm-i{font-size:17px;padding:16px 20px}#dlg.full .fbar .fm-d{min-width:290px}
+#dlg.full .fbar{padding:9px 18px}#dlg.full .fbar [data-fb]{font-size:18px;padding:5px 12px 5px 4px}#dlg.full .fbar [data-fb] b{font-size:30px}#dlg.full .fbar .fm-b{font-size:16px!important;padding:8px 18px}#dlg.full .fbar .fm-i{font-size:17px;padding:16px 20px}#dlg.full .fbar .fm-d{min-width:290px}
 #dlg.full .dlg{max-width:none;margin:0;padding:16px 16px 24px}
 #dlg.full .fbar{border-radius:16px 16px 0 0}
 #dlg.full .gal{top:58px}
@@ -401,6 +401,8 @@ footer::before{content:"";position:absolute;inset:-8px;background:url(img/footer
 footer>*{position:relative}
 /* Máy tính: popup đặt hàng Zalo to hơn */
 @media(min-width:601px){#zdlg{zoom:1.15;max-height:calc((100svh - 24px)/1.15)}}
+@media(max-width:600px){#dlg.full .fbar{padding-block:5px}#dlg.full .fbar .fm-b{padding-block:6px}#dlg.full .fbar [data-fb]{padding-block:3px}}
+.fbar .fm-br{display:none;color:inherit;font-size:inherit;flex:none;text-align:left;overflow:visible}@media(min-width:601px){.fbar .fm-br{display:inline}}
 </style>
 </head>
 <body>
@@ -2071,7 +2073,7 @@ let FM_CATS=[];
 const fmenuHtml=p=>{const g=curGen();if(!g||!st.b){FM_CATS=[];return `<div class="fmenu"><button type="button" class="fm-b" data-pick="1"><i class="fm-t">Chọn xe</i></button></div>`}
  const list=productsFor(st.b,st.m,g),cnt={};list.forEach(x=>cnt[x.cat]=(cnt[x.cat]||0)+1);FM_CATS=Object.keys(cnt);
  const car=CARS[st.b].m[st.m].n+' '+genLabel(g).replace(/\s*–\s*/,'-');
- return `<div class="fmenu"><button type="button" class="fm-b" aria-expanded="false" aria-haspopup="true"><i class="fm-t">${esc(car)}</i><i class="fm-n">(${list.length} món)</i><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></button><div class="fm-d" hidden>${FM_CATS.map((c,i)=>`<div class="fm-i${c===p.cat?' on':''}" role="button" tabindex="0" data-fc="${i}">${esc(c)} <em>(${cnt[c]})</em></div>`).join('')}</div></div>`};
+ return `<div class="fmenu"><button type="button" class="fm-b" aria-expanded="false" aria-haspopup="true"><i class="fm-t"><span class="fm-br">${esc(CARS[st.b].n)} </span>${esc(car)}</i><i class="fm-n">(${list.length} món)</i><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></button><div class="fm-d" hidden>${FM_CATS.map((c,i)=>`<div class="fm-i${c===p.cat?' on':''}" role="button" tabindex="0" data-fc="${i}">${esc(c)} <em>(${cnt[c]})</em></div>`).join('')}</div></div>`};
 const fmenuBind=d=>{const m=d.querySelector('.fmenu');if(!m)return;const b=m.querySelector('.fm-b'),dd=m.querySelector('.fm-d');if(!dd){b.onclick=()=>{d.close();const up=()=>window.scrollTo(0,0);up();setTimeout(up,150);setTimeout(up,400)};return}
  const set=o=>{dd.hidden=!o;b.setAttribute('aria-expanded',o)};
  b.onclick=e=>{e.stopPropagation();set(dd.hidden)};
