@@ -2197,7 +2197,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.b!==undefined){st.step=0;st.b=t.dataset.b;st.m='';st.g='';st.cat='';render()}
   else if(t.dataset.m!==undefined){st.step=0;st.m=t.dataset.m;st.g='';st.cat='';render()}
   else if(t.dataset.g!==undefined){st.step=0;st.g=+t.dataset.g;st.cat='';setHash();render();go()}
-  else if(t.dataset.c!==undefined){const cats=JSON.parse($('out').dataset.cats||'[]');st.cat=t.dataset.c?cats[t.dataset.c-1]:'';st.sub='';renderOut()}
+  else if(t.dataset.c!==undefined){const cats=JSON.parse($('out').dataset.cats||'[]');st.cat=t.dataset.c?cats[t.dataset.c-1]:'';st.sub='';const cb=document.querySelector('.cats.dk'),sl=cb?cb.scrollLeft:0;renderOut();const cb2=document.querySelector('.cats.dk');if(cb2)cb2.scrollLeft=sl}
   else if(t.dataset.s!==undefined){const subs=JSON.parse($('out').dataset.subs||'[]');st.sub=t.dataset.s?subs[t.dataset.s-1]:'';renderOut()}
   else if(t.id==='copy'){
     const link=location.href;
