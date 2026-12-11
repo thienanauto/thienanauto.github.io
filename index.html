@@ -446,7 +446,7 @@ const C={
   ten_shop:'THIÊN ÂN AUTO',khau_hieu:'Phụ kiện xe hơi',so_zalo:'0373611879',
   link_shopee:'https://shopee.vn/thienanauto',link_tiktok:'https://vt.tiktok.com/ZSs3tb5Ed/',
   nut_shopee:'Đặt hàng SHOPEE',nut_tiktok:'Đặt hàng TIKTOK',nut_zalo:'Đặt hàng ZALO',uu_dai_zalo:'Giảm 10%',
-  link_csv:'',
+  link_csv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQjxcXSfLOOLactCAhd06t7qrN63sUoaAUjy-NyuZuEIjjNHus8d1CeLUB_f4SpaGUDyoVDpoE5du0r/pub?gid=520001&single=true&output=csv',
   tieu_de:'Chọn xe của anh/chị',gioi_thieu:'Chọn hãng - dòng - đời hoặc tìm nhanh ở ô trên',goi_y_tim:'Tìm nhanh: Xpander 2017',
   chan_trang:'Giao hàng toàn quốc qua Shopee và TikTok Shop.',
   cam_ket:['Chuẩn form','Đổi trả 15 ngày','Freeship toàn quốc'],
@@ -1989,7 +1989,7 @@ function load(text){IS_DEMO=false;
   if(h<0)throw new Error('Không thấy dòng tiêu đề');
   const H=rows[h].map(x=>x.trim().toLowerCase());
   const col=n=>H.indexOf(n);
-  const ix={b:col('hãng'),m:col('dòng xe'),f:col('đời từ'),t:col('đời đến'),c:col('loại'),n:col('tên sản phẩm'),p:col('giá bán'),o:col('giá gốc'),tag:col('nhãn'),img:col('link ảnh'),d:col('mô tả'),ft:col('đặc điểm'),v:col('phân loại'),sp:col('link shopee')>=0?col('link shopee'):col('shopee - link sp'),spa:col('shopee - link hoa hồng'),tt:col('link tiktok')>=0?col('link tiktok'):col('tiktok - link sp'),tta:col('tiktok - link hoa hồng'),show:col('hiện'),ci:col('ảnh xe'),sub:col('nhóm con'),ver:col('phiên bản')};
+  const ix={b:col('hãng'),m:col('dòng xe'),f:col('đời từ'),t:col('đời đến'),c:col('menu')>=0?col('menu'):col('loại'),n:col('tên sản phẩm'),p:col('giá bán'),o:col('giá gốc'),tag:col('nhãn'),img:col('link ảnh'),d:col('mô tả'),ft:col('đặc điểm'),v:col('phân loại'),sp:col('link shopee')>=0?col('link shopee'):col('shopee - link sp'),spa:col('shopee - link hoa hồng'),tt:col('link tiktok')>=0?col('link tiktok'):col('tiktok - link sp'),tta:col('tiktok - link hoa hồng'),show:col('hiện'),ci:col('ảnh xe'),sub:col('menu con')>=0?col('menu con'):col('nhóm con'),ver:col('phiên bản')};
   P=[];CARS={};
   for(const r of rows.slice(h+1)){
     const g=k=>ix[k]<0?'':(r[ix[k]]||'').trim();
