@@ -394,7 +394,7 @@ button.zsq{border:0;cursor:pointer;font-family:inherit;color:#fff}
 }
 @media(min-width:601px){.garr{position:absolute;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font:700 32px/44px "Be Vietnam Pro",sans-serif;cursor:pointer;z-index:3;padding:0 0 4px;display:grid;place-items:center}.garr:hover{background:var(--gold);color:#000}.garr.gl{left:12px}.garr.gr{right:12px}}
 @media(max-width:600px){.garr{display:none}}
-@media(min-width:601px){#dlg.full .dlg{grid-template-columns:min(calc(min(90svh,940px) - 195px),56%) minmax(0,1fr)!important;justify-content:space-between}}
+@media(min-width:601px){#dlg.full .dlg{grid-template-columns:min(calc(min(90svh,940px) - 268px),56%) minmax(0,1fr)!important;justify-content:space-between}}
 /* Nền footer: ảnh xe mờ */
 footer{position:relative;overflow:hidden;background:#0c0c0c}
 footer::before{content:"";position:absolute;inset:-8px;background:url(img/footer-bg.webp) center/cover no-repeat;filter:blur(4px);opacity:.24;pointer-events:none}
@@ -450,7 +450,7 @@ const C={
   chan_trang:'Giao hàng toàn quốc qua Shopee và TikTok Shop.',
   cam_ket:['Chuẩn form','Đổi trả 15 ngày','Freeship toàn quốc'],
   cau_hoi_zalo:'Chào shop, mình muốn đặt hàng: {sp} cho xe {xe} (ưu đãi -10% khi đặt qua Zalo).',
-  nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc Vô Lăng':'Màu sắc','Gối Ô Tô':'Phân loại'},chi_tiet_toan_man:true,nhom_phan_loai:{'Thảm Taplo':[['Tiêu chuẩn',''],['Platinum – cao cấp','platinum']]},phan_loai_2_cap:{'Thùng Camping':['Màu sắc','Dung tích']},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
+  nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc Vô Lăng':'Màu sắc','Gối Ô Tô':'Phân loại'},chi_tiet_toan_man:true,nhom_phan_loai:{'Thảm Taplo':[['Tiêu chuẩn',''],['Platinum – cao cấp','platinum']],'Gối Ô Tô':[['Chỉ gối',''],['Kèm túi đựng','túi']]},phan_loai_2_cap:{'Thùng Camping':['Màu sắc','Dung tích']},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
   dac_diem_mac_dinh:{'Thảm Taplo':['Cắt laser chuẩn form 100%','Đế hạt silicon/đế đúc Platinum','Tặng logo inox/dập nhiệt tùy chất liệu','3 lớp chất liệu (nhung/da – PE cách nhiệt – đế chống trượt)']},
   hang_xe:["Toyota", "Hyundai", "Kia", "Mazda", "Ford", "Honda", "Mitsubishi", "VinFast", "Suzuki", "Nissan", "Isuzu", "Peugeot", "Chevrolet", "MG", "Subaru", "Volkswagen", "BYD", "Geely", "Daewoo", "JAC", "Jaecoo", "Lynk&Co", "Omoda", "Wuling"],
   anh_xe:{},
@@ -2134,7 +2134,7 @@ const vselHtml=vs=>{const sp=vsplit(vs);if(sp){const L=VL2||['Màu sắc','Loạ
  return `<div class="vsel"><p class="vt">Chọn ${esc(L[0].toLowerCase())} <span id="vn0"></span></p><div class="vg">${A.map(a=>`<button type="button" class="vc" data-ax="0" data-av="${esc(a)}"${outA(a)?' disabled':''}>${esc(a)}</button>`).join('')}</div></div><div class="vsel"><p class="vt">Chọn ${esc(L[1].toLowerCase())} <span id="vn1"></span></p><div class="vg v2">${B.map(b=>{const pr=pB(b);return `<button type="button" class="vc" data-ax="1" data-av="${esc(b)}"${outB(b)?' disabled':''}><span>${esc(b)}</span>${pr?`<small>${vnd(pr)}</small>`:''}</button>`}).join('')}</div></div>`}
  if(vs.some(v=>v.im)){const G=(C.nhom_phan_loai||{})[VCAT]||[['','']],grp=v=>{let k=0;G.forEach((g,j)=>{if(j&&g[1]&&new RegExp(g[1],'i').test(v.n))k=j});return k};
   const cell=i=>{const v=vs[i];return `<button type="button" class="vc" data-v="${i}"${v.out?' disabled':''}>${v.im?`<img src="${esc(v.im)}" alt="" loading="lazy">`:''}<span>${esc(v.n)}</span><small>${v.out?'Hết hàng':v.p?vnd(v.p):''}</small></button>`};
-  return `<div class="vsel"><p class="vt">Chọn ${esc((VLBL||C.ten_phan_loai||'phân loại').toLowerCase())} <span id="vname"></span></p>${G.map((g,j)=>{const ix=vs.map((v,i)=>i).filter(i=>grp(vs[i])===j).sort((a,b)=>vs[a].out-vs[b].out);return ix.length?`${G.length>1?`<p class="vgh">${esc(g[0])}</p>`:''}<div class="vg g3">${ix.map(cell).join('')}</div>`:''}).join('')}</div>`}
+  return `<div class="vsel"><p class="vt">Chọn ${esc((VLBL||C.ten_phan_loai||'phân loại').toLowerCase())} <span id="vname"></span></p>${G.map((g,j)=>{const ix=vs.map((v,i)=>i).filter(i=>grp(vs[i])===j).sort((a,b)=>vs[a].out-vs[b].out);return ix.length?`${G.filter((g2,j2)=>vs.some(v2=>grp(v2)===j2)).length>1?`<p class="vgh">${esc(g[0])}</p>`:''}<div class="vg g3">${ix.map(cell).join('')}</div>`:''}).join('')}</div>`}
  return vs.length?`<div class="vsel"><p class="vt">Chọn ${esc((VLBL||C.ten_phan_loai||'phân loại').toLowerCase())} <span id="vname"></span></p><div class="vg">${vs.map((v,i)=>`<button type="button" class="vc" data-v="${i}"${v.out?' disabled':''}>${esc(v.n)}</button>`).join('')}</div></div>`:''};
 
 function zaloAsk(msg,Z){const z=$('zdlg');Z=Z||{};
