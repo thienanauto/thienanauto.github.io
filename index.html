@@ -460,6 +460,7 @@ const C={
   cau_hoi_zalo:'Chào shop, mình muốn đặt hàng: {sp} cho xe {xe} (ưu đãi -10% khi đặt qua Zalo).',
   nut_zalo_sp:'Đặt hàng Zalo (giảm 10%)',ten_phan_loai:'Chất liệu',ten_phan_loai_theo_loai:{'Bọc Vô Lăng':'Màu sắc','Gối Ô Tô':'Phân loại','Thảm Lót Cốp':'Phân loại','Thảm Lót Sàn':'Rối cước'},chi_tiet_toan_man:true,nhom_phan_loai:{'Thảm Taplo':[['Tiêu chuẩn',''],['Platinum – cao cấp','platinum']],'Gối Ô Tô':[['Chỉ gối',''],['Kèm túi đựng','túi']]},phan_loai_2_cap:{'Thùng Camping':['Màu sắc','Dung tích'],'Thảm Lót Cốp':['Họa tiết','Loại']},cam_ket:'Bảo hành|12 tháng;1 đổi 1|trong 15 ngày;Chuẩn form|100%',
   dac_diem_mac_dinh:{'Thảm Taplo':['Cắt laser chuẩn form 100%','Đế hạt silicon/đế đúc Platinum','Tặng logo inox/dập nhiệt tùy chất liệu','3 lớp chất liệu (nhung/da – PE cách nhiệt – đế chống trượt)']},
+  thu_tu_menu:['Thảm Taplo','Thảm Lót Sàn','Thảm Lót Cốp','Giá Đỡ Điện Thoại','Gối Ô Tô','Bọc Vô Lăng','Rèm Che Nắng','Thùng Camping'],
   hang_xe:["Toyota", "Hyundai", "Kia", "Mazda", "Ford", "Honda", "Mitsubishi", "VinFast", "Suzuki", "Nissan", "Isuzu", "Peugeot", "Chevrolet", "MG", "Subaru", "Volkswagen", "BYD", "Geely", "Daewoo", "JAC", "Jaecoo", "Lynk&Co", "Omoda", "Wuling"],
   anh_xe:{},
   logo_hang:{}
@@ -2091,7 +2092,7 @@ function renderOut(){
     return;
   }
   const list=productsFor(st.b,st.m,g);
-  const cats=[...new Set(list.map(p=>p.cat))];
+  const cats=catSort([...new Set(list.map(p=>p.cat))]);
   const inCat=list.filter(p=>!st.cat||p.cat===st.cat),subs=st.cat?[...new Set(inCat.map(p=>p.sub).filter(Boolean))]:[];if(!subs.includes(st.sub))st.sub='';const shown=sorted(inCat.filter(p=>!st.sub||p.sub===st.sub));
   const name=CARS[st.b].n+' '+CARS[st.b].m[st.m].n+' '+genLabel(g),nameH=esc(CARS[st.b].n+' '+CARS[st.b].m[st.m].n)+' <span class="nw">'+esc(genLabel(g))+'</span>';
   const mk=CARS[st.b].n+' '+CARS[st.b].m[st.m].n,own=CARS[st.b].m[st.m].img||safeUrl((C.anh_xe||{})[mk]),ci=own||'',cr='';
@@ -2128,9 +2129,9 @@ const ckHtml=()=>{const a=String(C.cam_ket||'').split(/\s*;\s*/).filter(Boolean)
 const SILK='<svg class="silk" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="silkg" x1="0" x2="1"><stop offset="0" stop-color="#ffd54a" stop-opacity="0"/><stop offset=".5" stop-color="#ffe9a0"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></linearGradient></defs><path d="M-40 34C60 12 140 12 200 28S340 48 440 18L440 36C340 68 260 64 200 46C140 28 60 30 -40 54Z" fill="url(#silkg)" opacity=".11"/><path d="M-40 34C60 12 140 12 200 28S340 48 440 18" fill="none" stroke="url(#silkg)" stroke-width=".8" opacity=".2"/></svg>';
 const bandHtml=(p,v)=>SILK+bandHtml0(p,v);const bandHtml0=(p,v)=>{const pr=v?v.p:p.p,o=v?v.o:p.o,pc=o>pr?Math.round((1-pr/o)*100):0;return pr?`<div class="bp"><b>${!v&&p.from?'<small>Từ </small>':''}${vnd(pr)}</b>${pc?`<s>${vnd(o)}</s>`:''}</div>${pc?`<em>-${pc}%</em>`:''}`:'<div class="bp"><b>Liên hệ</b></div>'};
 /* Menu Danh mục (trang chi tiết): dòng + đời + (N món), sổ xuống các loại phù hợp với xe đã chọn */
-let FM_CATS=[];
+let FM_CATS=[];const catSort=a=>{const o=(C.thu_tu_menu||[]).map(x=>x.toLowerCase()),i=k=>{const j=o.indexOf(String(k).toLowerCase());return j<0?99:j};return a.slice().sort((x,y)=>i(x)-i(y))};
 const fmenuHtml=p=>{const g=curGen();if(!g||!st.b){FM_CATS=[];return `<div class="fmenu"><button type="button" class="fm-b" data-pick="1"><i class="fm-t">Chọn xe</i></button></div>`}
- const list=productsFor(st.b,st.m,g),cnt={};list.forEach(x=>cnt[x.cat]=(cnt[x.cat]||0)+1);FM_CATS=Object.keys(cnt);
+ const list=productsFor(st.b,st.m,g),cnt={};list.forEach(x=>cnt[x.cat]=(cnt[x.cat]||0)+1);FM_CATS=catSort(Object.keys(cnt));
  const car=CARS[st.b].m[st.m].n+' '+genLabel(g).replace(/\s*–\s*/,'-');
  return `<div class="fmenu"><button type="button" class="fm-b" aria-expanded="false" aria-haspopup="true"><i class="fm-t"><span class="fm-br">${esc(CARS[st.b].n)} </span>${esc(car)}</i><i class="fm-n">(${list.length} món)</i><svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg></button><div class="fm-d" hidden>${FM_CATS.map((c,i)=>`<div class="fm-i${c===p.cat?' on':''}" role="button" tabindex="0" data-fc="${i}">${esc(c)} <em>(${cnt[c]})</em></div>`).join('')}</div></div>`};
 const fmenuBind=d=>{const m=d.querySelector('.fmenu');if(!m)return;const b=m.querySelector('.fm-b'),dd=m.querySelector('.fm-d');if(!dd){b.onclick=()=>{d.close();const up=()=>window.scrollTo(0,0);up();setTimeout(up,150);setTimeout(up,400)};return}
