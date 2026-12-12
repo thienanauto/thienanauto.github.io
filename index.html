@@ -69,7 +69,7 @@ header .top{position:relative}
 .qgo{flex:none;border:0;border-radius:10px;background:var(--gold);color:#000;font:700 15px "Be Vietnam Pro",sans-serif;padding:0 18px;min-height:42px;cursor:pointer}
 .qgo:hover{filter:brightness(1.05)}
 .search input:focus{outline:3px solid var(--gold);outline-offset:0}
-.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);color:var(--ink);background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);border:1px solid var(--line);border-radius:10px;z-index:5;overflow:hidden}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);color:var(--ink);background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.12);border:1px solid var(--line);border-radius:10px;z-index:5;overflow-y:auto;overflow-x:hidden;max-height:min(340px,58vh);overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sug button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ink);font:15px "Be Vietnam Pro",sans-serif;padding:11px 14px;cursor:pointer}
 .sug button:hover,.sug button:focus{background:var(--panel);outline:none}
 .sum{display:flex;align-items:center;gap:8px;background:#111;color:#fff;border-radius:12px;padding:10px 10px 10px 16px;margin:0 0 20px;font-weight:600;font-size:clamp(13px,3.6vw,15px);flex-wrap:nowrap}
@@ -1998,7 +1998,7 @@ function load(text){IS_DEMO=false;
     const b=g('b'),m=g('m'),f=num(g('f')),t=num(g('t'))||f||9999;
     const c=g('c')||'Khác';
     const p={b:slug(b),m:slug(m),f:f||0,t,cat:c,ck:CATKEY[c.toLowerCase()]||'tien',n:g('n'),p:num(g('p')),o:num(g('o')),tag:g('tag'),imgs:g('img').split(/[\s,]+/).map(u=>/^demo:\d+$/.test(u)?(DEMO_IMG[+u.slice(5)]||''):safeUrl(u)).filter(Boolean),d:g('d'),ft:g('ft')?g('ft').split(/\s*(?:\n|;)\s*/).filter(Boolean):((C.dac_diem_mac_dinh||{})[Object.keys(C.dac_diem_mac_dinh||{}).find(k=>k.toLowerCase()===c.toLowerCase())]||[]).slice(),vs:parseVs(g('v')),car:b&&m?(b+' '+m+(f?' '+(f==t?f:t>=9999?'từ '+f:f+'–'+t):'')):'',sp:safeUrl(g('spa'))||safeUrl(g('sp')),tt:safeUrl(g('tta'))||safeUrl(g('tt')),fit:!!b,sub:g('sub'),ver:g('ver')};
-    p.n=fullName(p.n,b,m,f,t);fixVs(p);P.push(p);
+    p.n0=fullName(g('n'),b,m,0,0);p.car0=b&&m?b+' '+m:'';p.n=fullName(p.n,b,m,f,t);fixVs(p);P.push(p);
     if(b&&m){
       const B=CARS[p.b]??={n:b,m:{}};const M=B.m[p.m]??={n:m,g:[]};if(!M.img&&ix.ci>=0){const u=safeUrl(g('ci'));if(u)M.img=u}
       const gg=f?[f,t]:[0,9999];if(!M.g.some(x=>x[0]==gg[0]&&x[1]==gg[1]))M.g.push(gg);
@@ -2008,8 +2008,10 @@ function load(text){IS_DEMO=false;
    for(const q of out)if(q.vers){const ps=q.vers.map(v=>v.p).filter(Boolean);if(ps.length){q.p=Math.min(...ps);q.from=q.vers.some(v=>v.from)||Math.max(...ps)>q.p}if(!q.imgs.length)q.imgs=(q.vers.find(v=>v.imgs.length)||{imgs:[]}).imgs}
    P.length=0;P.push(...out)}
   for(const b in CARS)for(const m in CARS[b].m)CARS[b].m[m].g.sort((x,y)=>x[0]-y[0]);
-  for(const b in CARS)for(const m in CARS[b].m){const M=CARS[b].m[m],R=M.g;if(R.some(x=>!x[0]))continue;const pts=[...new Set(R.flatMap(x=>[x[0],x[1]+1]))].sort((x,y)=>x-y),S=[];for(let i=0;i<pts.length-1;i++){const a=pts[i],z=pts[i+1]-1;if(R.some(x=>x[0]<=a&&x[1]>=z))S.push([a,z])}
-   for(const g of S)if(P.some(p=>p.b===b&&p.m===m&&p.f==g[0]&&p.t==g[1]&&[p.ver,...(p.vers||[]).map(v=>v.n)].some(v=>/all\s*new/i.test(v||''))))g[2]=' ALL NEW';M.g=S}
+  {const NOW=new Date().getFullYear(),AN=v=>/all\s*new/i.test(v||'');
+   for(const b in CARS)for(const m in CARS[b].m){const M=CARS[b].m[m],R=M.g;if(R.some(x=>!x[0]))continue;const ys=new Set();for(const x of R){const z=x[1]>=9999?NOW:x[1];for(let y=x[0];y<=z;y++)ys.add(y)}
+    const S=[...ys].sort((x,y)=>y-x).map(y=>[y,y]);
+    for(const g of S)if(P.some(p=>p.b===b&&p.m===m&&p.f<=g[0]&&p.t>=g[0]&&[p.ver,...(p.vers||[]).map(v=>v.n)].some(AN)))g[2]=' ALL NEW';M.g=S}}
   {const o={};for(const n of (C.hang_xe||[])){const k=slug(n);o[k]=CARS[k]||{n,m:{}}}for(const k in CARS)o[k]??=CARS[k];for(const k in CARS)delete CARS[k];Object.assign(CARS,o)}
 }
 
@@ -2035,7 +2037,7 @@ const genLabel=g=>(!g[0]?'Mọi đời':g[1]>=9999?'Từ '+g[0]:g[0]==g[1]?Strin
 const genKey=(b,m,g)=>b+'-'+m+'-'+g[0]+'-'+g[1];
 function allGens(){const a=[];for(const b in CARS)for(const m in CARS[b].m)for(const g of CARS[b].m[m].g){const name=CARS[b].n+' '+CARS[b].m[m].n;a.push({k:genKey(b,m,g),b,m,g,label:name+' '+genLabel(g),txt:slug(name).replace(/-/g,' ')})}return a}
 let ALL=[],SUGP=[];
-function productsFor(b,m,g){return P.filter(p=>!p.fit||(p.b===b&&p.m===m&&(!p.f||(p.f<=g[0]&&p.t>=g[1]))))}
+function productsFor(b,m,g){const y=g[0]&&g[0]==g[1]?g[0]:0;return P.filter(p=>!p.fit||(p.b===b&&p.m===m&&(!p.f||(p.f<=g[0]&&p.t>=g[1])))).map(p=>y&&p.fit&&p.f&&p.n0?{...p,n:p.n0+' '+y,car:p.car0+' '+y}:p)}
 
 const mono=n=>{const u=BRAND_LOGO[n]||BRAND_LOGO[Object.keys(BRAND_LOGO).find(k=>slug(k)===slug(n))]||'';const lg=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:safeUrl(u);return `<span class="mono">${lg?`<img src="${esc(lg)}" alt="">`:esc(n.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`};
 function curStep(){return st.step||(!st.b?1:!st.m?2:3)}
@@ -2097,7 +2099,8 @@ function renderOut(){
 function render(){renderPicker();renderOut()}
 function setHash(){const g=curGen();if(g){const h=genKey(st.b,st.m,g);try{localStorage.setItem('ta_car',h)}catch(e){}if(location.hash.slice(1)!==h)location.hash=h}}
 function fromHash(){
-  const hit=ALL.find(a=>a.k===decodeURIComponent(location.hash.slice(1)));
+  const hk=decodeURIComponent(location.hash.slice(1));let hit=ALL.find(a=>a.k===hk);
+  if(!hit){const mm=hk.match(/-(\d{4})-(\d{4})$/);if(mm)hit=ALL.filter(a=>hk.startsWith(a.b+'-'+a.m+'-')&&a.g[0]>=+mm[1]&&a.g[0]<=+mm[2]).sort((x,y)=>y.g[0]-x.g[0])[0]}
   if(hit){pick(hit);try{localStorage.setItem('ta_car',hit.k)}catch(e){}}
   render();
 }
@@ -2209,7 +2212,7 @@ document.addEventListener('click',e=>{
 $('q').addEventListener('input',()=>{
   const words=slug($('q').value).split('-').filter(Boolean);
   if(!words.length){$('sug').hidden=true;return}
-  const hits=ALL.filter(a=>words.every(w=>/^\d{4}$/.test(w)?(+w>=a.g[0]&&+w<=a.g[1]):(a.txt+' '+a.txt.replace(/ /g,'')).includes(w))).slice(0,5);
+  const hits=ALL.filter(a=>words.every(w=>/^\d{4}$/.test(w)?(+w>=a.g[0]&&+w<=a.g[1]):(a.txt+' '+a.txt.replace(/ /g,'')).includes(w))).slice(0,60);
   const g=curGen(),pool=[...new Set([...P.filter(p=>!p.fit),...(g?productsFor(st.b,st.m,g):[])])];
   const ph=pool.filter(p=>{const t=slug(p.n+' '+p.cat+' '+(p.sub||'')).replace(/-/g,' ');return words.every(w=>(t+' '+t.replace(/ /g,'')).includes(w))}).slice(0,4);SUGP=ph;
   $('sug').innerHTML=(hits.length?'<div class="sh">Xe</div>'+hits.map(a=>`<button data-k="${esc(a.k)}">${esc(a.label)}</button>`).join(''):'')+(ph.length?'<div class="sh">Sản phẩm</div>'+ph.map((p,i)=>`<button class="sp" data-sp="${i}">${p.imgs[0]?`<img src="${esc(p.imgs[0])}" alt="">`:''}<span>${esc(p.n)}${p.p?`<small>${p.from?'Từ ':''}${vnd(p.p)}</small>`:''}</span></button>`).join(''):'')||'<button disabled>Không tìm thấy xe hoặc sản phẩm phù hợp</button>';
