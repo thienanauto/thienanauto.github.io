@@ -2041,7 +2041,7 @@ const carType=m=>{const k=String(m).toLowerCase().trim();return KIEU_XE.pickup.i
 const CAR_SVG='<svg viewBox="0 0 92 40" aria-hidden="true"><path d="M4 30l6-12c2-4 5-6 9-6h34c5 0 8 2 11 5l8 7 12 3c3 1 4 2 4 5v4H4z" fill="#f5b800"/><path d="M22 16h14v8H16zM40 16h12l9 8H40z" fill="#000" opacity=".75"/><circle cx="22" cy="34" r="6" fill="#000" stroke="#f5b800" stroke-width="2"/><circle cx="70" cy="34" r="6" fill="#000" stroke="#f5b800" stroke-width="2"/></svg>';
 
 const genLabel=g=>(!g[0]?'Mọi đời':g[1]>=9999?'Từ '+g[0]:g[0]==g[1]?String(g[0]):g[0]+' – '+g[1])+(g[2]||'');
-const genKey=(b,m,g)=>b+'-'+m+'-'+g[0]+'-'+g[1];
+const genKey=(b,m,g)=>b+'-'+m+'-'+g[0]+(g[1]!==g[0]?'-'+g[1]:'');const nk=k=>String(k||'').replace(/-(\d{4})-\1$/,'-$1');
 function allGens(){const a=[];for(const b in CARS)for(const m in CARS[b].m)for(const g of CARS[b].m[m].g){const name=CARS[b].n+' '+CARS[b].m[m].n;a.push({k:genKey(b,m,g),b,m,g,label:name+' '+genLabel(g),txt:slug(name).replace(/-/g,' ')})}return a}
 let ALL=[],SUGP=[];
 function productsFor(b,m,g){const y=g[0]&&g[0]==g[1]?g[0]:0;return P.filter(p=>!p.fit||(p.b===b&&p.m===m&&(!p.f||(p.f<=g[0]&&p.t>=g[1])))).map(p=>{if(p.fit&&p.vers){const sn=new Set(),vs=p.vers.filter(v=>(!v.f||(v.f<=g[0]&&v.t>=g[1]))&&!sn.has(v.n)&&sn.add(v.n));if(!vs.length)return null;const ps=vs.map(v=>v.p).filter(Boolean);p={...p,vers:vs};if(ps.length){p.p=Math.min(...ps);p.from=vs.some(v=>v.from)||Math.max(...ps)>p.p}}return y&&p.fit&&p.f&&p.n0?{...p,n:p.n0+' '+y,car:p.car0+' '+y}:p}).filter(Boolean)}
@@ -2106,7 +2106,7 @@ function renderOut(){
 function render(){renderPicker();renderOut()}
 function setHash(){const g=curGen();if(g){const h=genKey(st.b,st.m,g);try{localStorage.setItem('ta_car',h)}catch(e){}if(location.hash.slice(1)!==h)location.hash=h}}
 function fromHash(){
-  const hk=decodeURIComponent(location.hash.slice(1));let hit=ALL.find(a=>a.k===hk);
+  const hk=decodeURIComponent(location.hash.slice(1));let hit=ALL.find(a=>a.k===nk(hk));
   if(!hit){const mm=hk.match(/-(\d{4})-(\d{4})$/);if(mm)hit=ALL.filter(a=>hk.startsWith(a.b+'-'+a.m+'-')&&a.g[0]>=+mm[1]&&a.g[0]<=+mm[2]).sort((x,y)=>y.g[0]-x.g[0])[0]}
   if(hit){pick(hit);try{localStorage.setItem('ta_car',hit.k)}catch(e){}}
   render();
@@ -2142,7 +2142,7 @@ let VLBL='',VL2=null,VCAT='';const vsplit=vs=>vs.length>1&&vs.every(v=>v.n.inclu
 const vselHtml=vs=>{const sp=vsplit(vs);if(sp){const L=VL2||['Màu sắc','Loại'],A=[...new Set(sp.map(x=>x[0]))],B=[...new Set(sp.map(x=>x[1]))];
  const pB=b=>{const ps=vs.filter((v,i)=>sp[i][1]===b&&!v.out&&v.p).map(v=>v.p);return ps.length?Math.min(...ps):0};
  const outA=a=>vs.every((v,i)=>sp[i][0]!==a||v.out),outB=b=>vs.every((v,i)=>sp[i][1]!==b||v.out);
- return `<div class="vsel"><p class="vt">Chọn ${esc(L[0].toLowerCase())} <span id="vn0"></span></p><div class="vg">${A.map(a=>`<button type="button" class="vc" data-ax="0" data-av="${esc(a)}"${outA(a)?' disabled':''}>${esc(a)}</button>`).join('')}</div></div><div class="vsel"><p class="vt">Chọn ${esc(L[1].toLowerCase())} <span id="vn1"></span></p><div class="vg v2">${B.map(b=>{const pr=pB(b);return `<button type="button" class="vc" data-ax="1" data-av="${esc(b)}"${outB(b)?' disabled':''}><span>${esc(b)}</span>${pr?`<small>${vnd(pr)}</small>`:''}</button>`}).join('')}</div></div>`}
+ return `<div class="vsel"><p class="vt">Chọn ${esc(L[0].toLowerCase())} <span id="vn0"></span></p>${(()=>{const imA=a=>{const ix=vs.map((v,i)=>i).filter(i=>sp[i][0]===a&&vs[i].im);const k=ix.find(i=>/^lót cốp$/i.test(sp[i][1]))??ix[0];return k===undefined?'':vs[k].im},hasIm=A.some(a=>imA(a));return `<div class="vg${hasIm?' g3':''}">${A.map(a=>`<button type="button" class="vc" data-ax="0" data-av="${esc(a)}"${outA(a)?' disabled':''}>${hasIm&&imA(a)?`<img src="${esc(imA(a))}" alt="" loading="lazy">`:''}${hasIm?`<span>${esc(a)}</span>`:esc(a)}</button>`).join('')}</div>`})()}</div><div class="vsel"><p class="vt">Chọn ${esc(L[1].toLowerCase())} <span id="vn1"></span></p><div class="vg v2">${B.map(b=>{const pr=pB(b);return `<button type="button" class="vc" data-ax="1" data-av="${esc(b)}"${outB(b)?' disabled':''}><span>${esc(b)}</span>${pr?`<small>${vnd(pr)}</small>`:''}</button>`}).join('')}</div></div>`}
  if(vs.some(v=>v.im)){const G=(C.nhom_phan_loai||{})[VCAT]||[['','']],grp=v=>{let k=0;G.forEach((g,j)=>{if(j&&g[1]&&new RegExp(g[1],'i').test(v.n))k=j});return k};
   const cell=i=>{const v=vs[i];return `<button type="button" class="vc" data-v="${i}"${v.out?' disabled':''}>${v.im?`<img src="${esc(v.im)}" alt="" loading="lazy">`:''}<span>${esc(v.n)}</span><small>${v.out?'Hết hàng':v.p?vnd(v.p):''}</small></button>`};
   return `<div class="vsel"><p class="vt">Chọn ${esc((VLBL||C.ten_phan_loai||'phân loại').toLowerCase())} <span id="vname"></span></p>${G.map((g,j)=>{const ix=vs.map((v,i)=>i).filter(i=>grp(vs[i])===j).sort((a,b)=>vs[a].out-vs[b].out);return ix.length?`${G.filter((g2,j2)=>vs.some(v2=>grp(v2)===j2)).length>1?`<p class="vgh">${esc(g[0])}</p>`:''}<div class="vg g3">${ix.map(cell).join('')}</div>`:''}).join('')}</div>`}
@@ -2234,7 +2234,7 @@ function start(text,note){
   ALL=allGens();
   $('src').textContent=note;
   let saved='';try{saved=localStorage.getItem('ta_car')||''}catch(e){}
-  if(!location.hash&&saved){const a=ALL.find(x=>x.k===saved);if(a)pick(a)}
+  if(!location.hash&&saved){const a=ALL.find(x=>x.k===nk(saved));if(a)pick(a)}
   fromHash();
 }
 $('out').innerHTML='<div class="empty"><p>Đang tải sản phẩm…</p></div>';
