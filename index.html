@@ -2009,14 +2009,14 @@ function load(text){IS_DEMO=false;
       const gg=f?[f,t]:[0,9999];if(!M.g.some(x=>x[0]==gg[0]&&x[1]==gg[1]))M.g.push(gg);
     }
   }
-  {const G={},out=[];for(const p of P){if(!p.ver){out.push(p);continue}const k=[p.b,p.m,p.f,p.t,p.cat,p.sub,p.n].join('|');let q=G[k];if(!q){q=G[k]={...p,vers:[]};out.push(q)}q.vers.push({n:p.ver,vs:p.vs,p:p.p,o:p.o,from:p.from,sp:p.sp,tt:p.tt,imgs:p.imgs})}
+  {const G={},out=[];for(const p of P){if(!p.ver){out.push(p);continue}const k=[p.b,p.m,p.cat,p.sub,p.n0||p.n].join('|');let q=G[k];if(!q){q=G[k]={...p,vers:[]};out.push(q)}else{q.f=q.f&&p.f?Math.min(q.f,p.f):0;q.t=Math.max(q.t,p.t)}q.vers.push({f:p.f,t:p.t,n:p.ver,vs:p.vs,p:p.p,o:p.o,from:p.from,sp:p.sp,tt:p.tt,imgs:p.imgs})}
    for(const q of out)if(q.vers){const ps=q.vers.map(v=>v.p).filter(Boolean);if(ps.length){q.p=Math.min(...ps);q.from=q.vers.some(v=>v.from)||Math.max(...ps)>q.p}if(!q.imgs.length)q.imgs=(q.vers.find(v=>v.imgs.length)||{imgs:[]}).imgs}
    P.length=0;P.push(...out)}
   for(const b in CARS)for(const m in CARS[b].m)CARS[b].m[m].g.sort((x,y)=>x[0]-y[0]);
   {const NOW=new Date().getFullYear(),AN=v=>/all\s*new/i.test(v||'');
    for(const b in CARS)for(const m in CARS[b].m){const M=CARS[b].m[m],R=M.g;if(R.some(x=>!x[0]))continue;const ys=new Set();for(const x of R){const z=x[1]>=9999?NOW:x[1];for(let y=x[0];y<=z;y++)ys.add(y)}
     const S=[...ys].sort((x,y)=>y-x).map(y=>[y,y]);
-    for(const g of S)if(P.some(p=>p.b===b&&p.m===m&&p.f<=g[0]&&p.t>=g[0]&&[p.ver,...(p.vers||[]).map(v=>v.n)].some(AN)))g[2]=' ALL NEW';M.g=S}}
+    for(const g of S)if(P.some(p=>p.b===b&&p.m===m&&(p.vers||(p.ver?[{n:p.ver,f:p.f,t:p.t}]:[])).some(v=>v.f<=g[0]&&v.t>=g[0]&&AN(v.n))))g[2]=' ALL NEW';M.g=S}}
   {const o={};for(const n of (C.hang_xe||[])){const k=slug(n);o[k]=CARS[k]||{n,m:{}}}for(const k in CARS)o[k]??=CARS[k];for(const k in CARS)delete CARS[k];Object.assign(CARS,o)}
 }
 
@@ -2042,7 +2042,7 @@ const genLabel=g=>(!g[0]?'Mọi đời':g[1]>=9999?'Từ '+g[0]:g[0]==g[1]?Strin
 const genKey=(b,m,g)=>b+'-'+m+'-'+g[0]+'-'+g[1];
 function allGens(){const a=[];for(const b in CARS)for(const m in CARS[b].m)for(const g of CARS[b].m[m].g){const name=CARS[b].n+' '+CARS[b].m[m].n;a.push({k:genKey(b,m,g),b,m,g,label:name+' '+genLabel(g),txt:slug(name).replace(/-/g,' ')})}return a}
 let ALL=[],SUGP=[];
-function productsFor(b,m,g){const y=g[0]&&g[0]==g[1]?g[0]:0;return P.filter(p=>!p.fit||(p.b===b&&p.m===m&&(!p.f||(p.f<=g[0]&&p.t>=g[1])))).map(p=>y&&p.fit&&p.f&&p.n0?{...p,n:p.n0+' '+y,car:p.car0+' '+y}:p)}
+function productsFor(b,m,g){const y=g[0]&&g[0]==g[1]?g[0]:0;return P.filter(p=>!p.fit||(p.b===b&&p.m===m&&(!p.f||(p.f<=g[0]&&p.t>=g[1])))).map(p=>{if(p.fit&&p.vers){const sn=new Set(),vs=p.vers.filter(v=>(!v.f||(v.f<=g[0]&&v.t>=g[1]))&&!sn.has(v.n)&&sn.add(v.n));if(!vs.length)return null;const ps=vs.map(v=>v.p).filter(Boolean);p={...p,vers:vs};if(ps.length){p.p=Math.min(...ps);p.from=vs.some(v=>v.from)||Math.max(...ps)>p.p}}return y&&p.fit&&p.f&&p.n0?{...p,n:p.n0+' '+y,car:p.car0+' '+y}:p}).filter(Boolean)}
 
 const mono=n=>{const u=BRAND_LOGO[n]||BRAND_LOGO[Object.keys(BRAND_LOGO).find(k=>slug(k)===slug(n))]||'';const lg=/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(u)?u:safeUrl(u);return `<span class="mono">${lg?`<img src="${esc(lg)}" alt="">`:esc(n.replace(/[^A-Za-z0-9]/g,'').slice(0,2).toUpperCase())}</span>`};
 function curStep(){return st.step||(!st.b?1:!st.m?2:3)}
