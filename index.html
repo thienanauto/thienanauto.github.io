@@ -2080,7 +2080,7 @@ function sorted(l){
   if(st.sort==='asc')a.sort((x,y)=>(x.p||1e12)-(y.p||1e12));
   else if(st.sort==='desc')a.sort((x,y)=>y.p-x.p);
   else if(st.sort==='off')a.sort((x,y)=>off(y)-off(x));
-  else a.sort((x,y)=>y.fit-x.fit);
+  else{const o=(C.thu_tu_menu||[]).map(x=>x.toLowerCase()),i=k=>{const j=o.indexOf(String(k).toLowerCase());return j<0?99:j};a.sort((x,y)=>i(x.cat)-i(y.cat)||y.fit-x.fit)}
   return a;
 }
 const grid=l=>{LIST=l;return `<div class="grid">${l.map(card).join('')}</div>`};
