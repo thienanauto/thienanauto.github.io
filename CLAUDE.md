@@ -43,5 +43,6 @@
 - Tên miền .com (chưa mua): giữ GitHub Pages, thêm file `CNAME` + DNS (4 bản ghi A + CNAME www), bật HTTPS ở Settings → Pages. Đổi miền thì tạo luồng GA4 và cập nhật Clarity cho URL mới.
 
 ## Việc còn dở
-- Không còn việc dở (anh xác nhận đã xong hết: link TikTok + hoa hồng, mô tả cốp TPE, Lót cốp 8D, Rèm che nắng).
-- Anh hoãn: Lót sàn TPE bản trơn không rối, combo Thảm + Cốp nhựa (25 xe); Bestune chưa có logo.
+- Không còn việc dở (anh xác nhận 15/12/2026 đã xong hết: link TikTok + hoa hồng, mô tả cốp TPE, Lót cốp 8D, Rèm che nắng).
+- Đã xong: combo Thảm + Cốp nhựa (25 xe), Bestune đã có logo.
+- Anh hoãn: Lót sàn TPE bản trơn không rối.
