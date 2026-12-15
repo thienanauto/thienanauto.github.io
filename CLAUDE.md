@@ -3,7 +3,7 @@
 ## Cách làm việc
 - Gọi chủ shop là "anh", xưng "em". Trả lời ngắn. Chưa rõ (nhất là tiền) thì hỏi trước.
 - Làm xong rồi báo. Chỉ báo vấn đề/tính năng, không kể chi tiết UI.
-- Đổi giao diện: làm DEMO + ảnh chụp, chờ anh "duyệt/chốt" rồi mới push. Sửa nhỏ, rõ thì push thẳng.
+- Đổi giao diện: KHÔNG làm demo, KHÔNG chụp màn hình; làm luôn rồi push thẳng.
 - Giao diện mobile đã chốt: không đổi nếu anh không yêu cầu. Đổi desktop thì để trong `@media(min-width:601px)`.
 - Giữ thiết kế dải giá. Test iPhone bằng `?v=số`.
 
@@ -43,5 +43,5 @@
 - Tên miền .com (chưa mua): giữ GitHub Pages, thêm file `CNAME` + DNS (4 bản ghi A + CNAME www), bật HTTPS ở Settings → Pages. Đổi miền thì tạo luồng GA4 và cập nhật Clarity cho URL mới.
 
 ## Việc còn dở
-- Link TikTok + hoa hồng (làm cuối); anh đọc lại mô tả cốp TPE; Lót cốp 8D, Rèm che nắng chưa lên web.
+- Không còn việc dở (anh xác nhận đã xong hết: link TikTok + hoa hồng, mô tả cốp TPE, Lót cốp 8D, Rèm che nắng).
 - Anh hoãn: Lót sàn TPE bản trơn không rối, combo Thảm + Cốp nhựa (25 xe); Bestune chưa có logo.
