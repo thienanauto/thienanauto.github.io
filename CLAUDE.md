@@ -8,7 +8,7 @@
 - Giữ thiết kế dải giá. Test iPhone bằng `?v=số`.
 
 ## Repo / dữ liệu
-- Repo thienanauto/thienanauto.github.io, nhánh main, push thẳng. Web là 1 file `index.html`, ảnh webp 800x800 q80 trong `img/`.
+- Repo thienanauto/thienanauto.github.io, nhánh main, push thẳng. Web = `index.html` + `data.js` (LOGO_SAN logo hãng + DEMO dự phòng, nạp đồng bộ trước script chính; đổi data.js thì tăng `?v=` ở thẻ script). Ảnh webp 800x800 q80 trong `img/`.
 - Dữ liệu đọc từ CSV đã publish của tab "Sản phẩm theo xe" (link 2PACX trong index.html).
 - TUYỆT ĐỐI không công khai cả Google Sheet (có bảng phí) và không ghi Sheet ID vào repo.
 
