@@ -28,6 +28,20 @@
 - Sheet nhập KHOẢNG đời; web tự xẻ từng năm. Đời trống chỉ cho SP không gắn xe.
 - Qua năm mới: xe còn bán đổi Đời đến lên năm mới.
 
+## Lót sàn TPE (đã lên web)
+- Tab "Sản phẩm theo xe": dòng 601–682 (Menu "Thảm Lót Sàn", Menu con "Nhựa TPE"). Thêm xe mới = thêm dòng cuối, sao chép công thức dòng xe gần nhất (Lynk&Co 06 = dòng 675), đổi số dòng và SKU.
+- Cột Z (đuôi SKU) → SKU rối = "6DXD"+Z. Giá tra từ 'Giá nhập' (tab LÓT SÀN TPE của file đầu vào): PHẢI điền cột F (SKU) ở file đầu vào, thiếu thì giá hiện "=/0" hoặc 0.
+- 'Giá nhập'!BV = chuỗi gốc dự phòng, hàng BV = dòng sản phẩm − 597 (dòng 682 → BV85). Phân loại: Rối 3 sọc / Rối đen / Rối xám đen / Rối đen sọc, cùng giá.
+- Bộ ảnh 15 tấm: 1=chinh, 2–9=p2–p9, 12–15=v12–v15 (bỏ ảnh 10 "PHÂN LOẠI" và 11 "TPE trơn"). Tên file `img/tp-<xe>-<chinh|pN|vN>.webp`.
+- Link TikTok Lót sàn dùng chung cho mọi xe; Shopee mỗi xe 1 link thường + 1 link hoa hồng.
+- Tên dòng xe có số 0 đầu (Lynk&Co 01/06/08) phải nhập dạng chữ: gõ dấu ' trước (VD '08), nếu không Sheet đổi thành 8.
+- Đã có: Lynk&Co 08 (2025–2026, bán 2.670.000).
+
+## Đo lường & icon
+- GA4 `G-5327RH6Y4F` và Microsoft Clarity `zsudyrtpow` gắn trong `<head>` index.html.
+- Icon màn hình chính iPhone: `apple-touch-icon.png` 180x180, logo thu ~80% vào vùng an toàn. Muốn đổi phải xóa icon cũ rồi thêm lại.
+- Tên miền .com (chưa mua): giữ GitHub Pages, thêm file `CNAME` + DNS (4 bản ghi A + CNAME www), bật HTTPS ở Settings → Pages. Đổi miền thì tạo luồng GA4 và cập nhật Clarity cho URL mới.
+
 ## Việc còn dở
-- Link TikTok + hoa hồng (làm cuối); anh đọc lại mô tả cốp TPE; Lót sàn TPE, Lót cốp 8D, Rèm che nắng chưa lên web.
-- Anh hoãn: Lót sàn TPE bản trơn không rối, combo Thảm + Cốp nhựa (25 xe), Lynk&Co 08; Bestune chưa có logo.
+- Link TikTok + hoa hồng (làm cuối); anh đọc lại mô tả cốp TPE; Lót cốp 8D, Rèm che nắng chưa lên web.
+- Anh hoãn: Lót sàn TPE bản trơn không rối, combo Thảm + Cốp nhựa (25 xe); Bestune chưa có logo.
