@@ -1,10 +1,8 @@
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mực Cán Tẩm Gia Vị Đặc Sản Bình Định – Freeship toàn quốc | ĐỀ GI FOOD</title>
 <meta name="description" content="Mực cán tẩm gia vị thơm ngon, hàng loại 1 đặc sản Bình Định. 150g–2kg, freeship toàn quốc.">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@700;800&family=Lexend:wght@400;500;600&display=swap" rel="stylesheet"><style>
 :root{--y:#FFB800;--r:#D32F2F;--rd:#A82222;--bg:#fff;--cr:#FFF8E1;--tx:#2b2118}
 *{box-sizing:border-box;margin:0}
 body{font-family:Lexend,sans-serif;color:var(--tx);background:var(--bg);line-height:1.55}
@@ -42,75 +40,44 @@ footer{background:var(--r);color:#fff;text-align:center;padding:22px;font-size:1
 .fix{position:fixed;right:14px;bottom:14px;z-index:9;display:flex;flex-direction:column;gap:8px}
 .fix a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;text-decoration:none;box-shadow:0 3px 10px #0004}
 @media(max-width:700px){.hero>div{grid-template-columns:1fr}.hero h1{font-size:27px}.usp{grid-template-columns:1fr 1fr}}
-</style></head><body>
-<div class="top"><span>ĐỀ GI FOOD</span><a href="tel:0373611879">📞 0373 611 879</a></div>
 
+.sz{display:block;text-decoration:none;color:inherit;transition:.15s}.sz:hover{border-color:var(--y);transform:translateY(-2px)}
+.sz .go{display:block;margin-top:8px;color:var(--r);font-weight:600;font-size:14px}
+.cta{text-align:center;background:var(--cr);max-width:none}
+.back{display:inline-block;margin-bottom:12px;color:var(--r);text-decoration:none;font-weight:500}
+.sum{background:#fff;border-radius:12px;padding:12px;font-size:14px}
+</style></head><body>
+<div class="top"><a href="./" style="background:none;color:#fff;padding:0;font-size:16px">ĐỀ GI FOOD</a><a href="tel:0373611879">📞 0373 611 879</a></div>
 <section class="hero"><div>
 <div>
 <span class="tag">Hàng loại 1</span><span class="tag">Đặc sản Bình Định</span><span class="tag">Freeship toàn quốc</span>
 <h1>Mực Cán Tẩm Gia Vị Thơm Ngon</h1>
 <p>Mực cán dai ngọt, tẩm gia vị đậm đà, ăn liền hoặc nhâm nhi cùng bạn bè. Nhiều quy cách từ 150g đến 2kg.</p>
-<a class="btn" href="#dat">ĐẶT HÀNG NGAY</a>
+<p style="font-size:22px;font-weight:600;color:var(--r)" id="from"></p>
+<a class="btn" href="dat-hang.html">ĐẶT HÀNG NGAY</a>
 </div>
 <div class="ph" id="heroimg">Ảnh sản phẩm (chờ anh gửi)</div>
 </div></section>
+
+<section><h2>Chọn quy cách – bấm để đặt</h2><div class="sizes" id="sizes"></div></section>
 
 <section><div class="usp">
 <div><b>🦑</b>Mực loại 1 chọn lọc</div><div><b>🌶️</b>Tẩm gia vị đậm đà</div>
 <div><b>🚚</b>Freeship toàn quốc</div><div><b>📦</b>Đóng gói kín, sạch</div></div></section>
 
-<section><h2>Chọn quy cách</h2><div class="sizes" id="sizes"></div></section>
-
 <section><h2>Video sản phẩm</h2><div class="video" id="video"></div></section>
 
 <section><h2>Khách hàng nói gì</h2><div class="fb" id="fb"></div></section>
 
-<section id="dat"><h2>Đặt hàng – Freeship toàn quốc</h2>
-<form id="f">
-<div><label>Họ tên</label><input name="ten" required></div>
-<div><label>Số điện thoại</label><input name="sdt" type="tel" required pattern="0[0-9]{9}" placeholder="0xxxxxxxxx"></div>
-<div><label>Địa chỉ nhận hàng</label><textarea name="diachi" rows="2" required></textarea></div>
-<div><label>Quy cách</label><select name="qc" id="qc"></select></div>
-<div><label>Số lượng</label><input name="sl" id="sl" type="number" min="1" value="1" required></div>
-<div><label>Ghi chú</label><input name="ghichu"></div>
-<input type="text" name="website" style="display:none" tabindex="-1" autocomplete="off">
-<div class="tot" id="tot"></div>
-<button class="btn" id="go">XÁC NHẬN ĐẶT HÀNG</button>
-<div id="msg"></div>
-</form></section>
-
-<footer>ĐỀ GI FOOD · Hotline/Zalo 0373 611 879 · Thanh toán khi nhận hàng</footer>
+<section class="cta"><h2>Sẵn sàng thưởng thức?</h2><a class="btn" href="dat-hang.html">ĐẶT HÀNG NGAY – FREESHIP</a><p style="margin-top:12px">Thanh toán khi nhận hàng · Hotline/Zalo 0373 611 879</p></section>
+<footer>ĐỀ GI FOOD · Hotline/Zalo 0373 611 879</footer>
 <div class="fix"><a href="https://zalo.me/0373611879" style="background:#0068ff;color:#fff;font-size:15px;font-weight:700">Zalo</a><a href="tel:0373611879" style="background:var(--y)">📞</a></div>
-
+<script src="config.js"></script>
 <script>
-/* ===== CẤU HÌNH – sửa ở đây ===== */
-var CFG={
- endpoint:"",            // link Web App Apps Script (dán sau khi Deploy)
- videoUrl:"",            // link nhúng, ví dụ https://www.youtube.com/embed/XXXX
- heroImg:"",             // đường dẫn ảnh, ví dụ img/hero.webp
- feedback:[],            // ["img/fb1.webp","img/fb2.webp",...]
- sizes:[                 // price=null → hiện "Liên hệ"
-  {n:"150g",p:85800},{n:"250g",p:156200},{n:"500g",p:321200},{n:"1kg",p:642400},{n:"2kg",p:1284800}
- ]
-};
-/* ================================= */
-var $=function(i){return document.getElementById(i)};
-var fmt=function(n){return n.toLocaleString("vi-VN")+"đ"};
-$("sizes").innerHTML=CFG.sizes.map(function(s){return '<div class="sz"><h3>'+s.n+'</h3><div class="p">'+(s.p?fmt(s.p):'Liên hệ')+'</div><small>Freeship</small></div>'}).join("");
-$("qc").innerHTML=CFG.sizes.map(function(s,i){return '<option value="'+i+'">'+s.n+' – '+(s.p?fmt(s.p):'Liên hệ giá')+'</option>'}).join("");
+var $=function(i){return document.getElementById(i)};var fmt=function(n){return n.toLocaleString("vi-VN")+"đ"};
+var mn=Math.min.apply(null,CFG.sizes.filter(function(s){return s.p}).map(function(s){return s.p}));$("from").textContent="Chỉ từ "+fmt(mn);
+$("sizes").innerHTML=CFG.sizes.map(function(s,i){return '<a class="sz" href="dat-hang.html?qc='+i+'"><h3>'+s.n+'</h3><div class="p">'+(s.p?fmt(s.p):'Liên hệ')+'</div><small>Freeship</small><span class="go">Đặt ngay ›</span></a>'}).join("");
 if(CFG.heroImg)$("heroimg").outerHTML='<img src="'+CFG.heroImg+'" style="width:100%;border-radius:16px" alt="Mực cán tẩm gia vị">';
 $("video").innerHTML=CFG.videoUrl?'<iframe src="'+CFG.videoUrl+'" allowfullscreen loading="lazy"></iframe>':'<div class="ph">Video sản phẩm (chờ anh gửi link)</div>';
 $("fb").innerHTML=CFG.feedback.length?CFG.feedback.map(function(u){return '<img src="'+u+'" loading="lazy" alt="Feedback khách hàng">'}).join(""):[1,2,3,4].map(function(){return '<div class="ph">Feedback khách hàng (chờ ảnh thật)</div>'}).join("");
-function tot(){var s=CFG.sizes[$("qc").value],q=+$("sl").value||0;$("tot").textContent=s.p?"Tạm tính: "+fmt(s.p*q)+" (đã freeship)":"Quy cách này shop sẽ báo giá khi gọi xác nhận"}
-$("qc").onchange=$("sl").oninput=tot;tot();
-$("f").onsubmit=function(e){e.preventDefault();
- var f=e.target,s=CFG.sizes[f.qc.value],m=$("msg");
- if(f.website.value)return;
- if(!CFG.endpoint){m.textContent="Chưa kết nối nhận đơn. Vui lòng gọi 0373 611 879.";return}
- $("go").disabled=true;m.textContent="Đang gửi...";
- var d=new URLSearchParams({ten:f.ten.value,sdt:f.sdt.value,diachi:f.diachi.value,qc:s.n,sl:f.sl.value,tong:s.p?s.p*f.sl.value:"Liên hệ",ghichu:f.ghichu.value,nguon:location.href});
- fetch(CFG.endpoint,{method:"POST",mode:"no-cors",body:d}).then(function(){
-  m.style.color="#2e7d32";m.textContent="✅ Đặt hàng thành công! Shop sẽ gọi xác nhận trong ít phút.";f.reset();tot();$("go").disabled=false
- }).catch(function(){m.style.color="#D32F2F";m.textContent="Gửi lỗi, vui lòng gọi 0373 611 879.";$("go").disabled=false});
-};
 </script></body></html>
